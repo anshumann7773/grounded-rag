@@ -36,14 +36,19 @@ def main() -> None:
 
 def run_sync(service: Service, args) -> None:
     cache = VectorCache.open(DATA, service.names[0])
-    for day in args.days or [date.today()]:
+    for day in sorted(args.days) or [date.today()]:
         folder = DATA / "handbook" / day.isoformat()
         commit = download(day, folder)
         print(f"{day}: handbook at {commit[:10]}", flush=True)
-        changes = sync(service.store, read_chunks(folder), service.embedder, cache, service.access, day_number(day))
+        try:
+            changes = sync(service.store, read_chunks(folder), service.embedder, cache, service.access, day_number(day))
+        except ValueError as error:
+            sys.exit(f"{day}: {error}")
         print(
             f"  {changes.total:,} passages: {changes.added:,} new, {changes.returned:,} back, {changes.removed:,} gone"
         )
+        if changes.regrouped:
+            print(f"  {changes.regrouped:,} moved to another group of readers")
 
 
 def _search(service: Service, args):

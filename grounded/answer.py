@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass, field
 
 from grounded import bm25
 from grounded.checks import Check, Checker, find_quote, stated_numbers
+from grounded.llm import ModelError
 from grounded.search import Result
 
 SYSTEM = """You answer questions from a company's employees, using only the numbered passages from its handbook.
@@ -86,7 +87,11 @@ def write(question: str, results: list[Result], llm, checker: Checker) -> Iterat
         text = " ".join(str(item.get("sentence", "")).split())
         if not text or any(repeats(text, earlier) for earlier in kept):
             continue
-        sentence = check(question, text, str(item.get("quote", "")), int(item.get("passage", 0)) - 1, results, checker)
+        try:
+            cited = int(item.get("passage", 0)) - 1
+        except (TypeError, ValueError):
+            cited = -1  # The quote can still show which passage was meant.
+        sentence = check(question, text, str(item.get("quote", "")), cited, results, checker)
         if sentence.check.supported:
             kept.append(text)
         yield sentence
@@ -139,6 +144,9 @@ def stream_items(parts: Iterator[str]) -> Iterator[dict]:
             except json.JSONDecodeError:
                 break  # This object is not complete yet.
             yield item
+    # "The handbook doesn't answer this" must come from the model, and not from an answer that went wrong.
+    if not started or text[position : position + 1] != "]":
+        raise ModelError("The model gave no usable answer.")
 
 
 def as_dict(sentence: Sentence) -> dict:

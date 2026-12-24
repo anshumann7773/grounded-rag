@@ -5,7 +5,8 @@ in the documents, so the same index can answer as of today or as of last year.
 """
 
 import uuid
-from collections.abc import Iterable
+from collections import defaultdict
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 import numpy as np
@@ -95,15 +96,36 @@ class Store:
 
     def current_ids(self) -> set[str]:
         """Ids of the passages that are in the documents now."""
-        ids, offset = set(), None
         condition = q.Filter(must=[q.FieldCondition(key="until", range=q.Range(gte=OPEN))])
+        return {uuid.UUID(str(p.id)).hex for p in self._scroll(condition, with_payload=False)}
+
+    def _scroll(self, condition: q.Filter | None, with_payload: bool | list[str]) -> Iterable[q.Record]:
+        offset = None
         while True:
             points, offset = self.client.scroll(
-                self.collection, condition, limit=5000, offset=offset, with_payload=False, with_vectors=False
+                self.collection, condition, limit=5000, offset=offset, with_payload=with_payload, with_vectors=False
             )
-            ids.update(uuid.UUID(str(p.id)).hex for p in points)
+            yield from points
             if offset is None:
-                return ids
+                return
+
+    def regroup(self, group: Callable[[str], str]) -> int:
+        """Apply the access rules to every passage, also to older versions. Returns how many changed."""
+        moved = defaultdict(list)
+        for point in self._scroll(None, with_payload=["page", "group"]):
+            if (wanted := group(point.payload["page"])) != point.payload["group"]:
+                moved[wanted].append(point.id)
+        for name, ids in moved.items():
+            for start in range(0, len(ids), 1000):
+                points = ids[start : start + 1000]
+                self.client.set_payload(self.collection, {"group": name}, points=points, wait=True)
+        return sum(map(len, moved.values()))
+
+    def has_changes_after(self, day: int) -> bool:
+        """Whether a version from a later day is already in the index."""
+        later = q.Range(gt=day, lt=OPEN)
+        condition = q.Filter(should=[q.FieldCondition(key=name, range=later) for name in ("since", "until")])
+        return self.client.count(self.collection, condition, exact=True).count > 0
 
     def close(self, ids: Iterable[str], day: int) -> None:
         """Mark passages as gone from the documents since `day`."""
@@ -140,12 +162,19 @@ class Store:
 
     def count(self) -> int:
         """Passages that are in the documents now."""
+        if not self.client.collection_exists(self.collection):
+            return 0
         condition = q.Filter(must=[q.FieldCondition(key="until", range=q.Range(gte=OPEN))])
         return self.client.count(self.collection, condition, exact=True).count
 
     def days(self) -> list[int]:
-        """The days on which the documents were indexed, oldest first."""
-        return sorted(h.value for h in self.client.facet(self.collection, "since", limit=1000).hits)
+        """The days on which the documents changed, oldest first."""
+        if not self.client.collection_exists(self.collection):
+            return []
+        found = {
+            h.value for name in ("since", "until") for h in self.client.facet(self.collection, name, limit=1000).hits
+        }
+        return sorted(found - {OPEN})
 
 
 def _hit(point) -> Hit:

@@ -10,6 +10,7 @@ from grounded.ingest import Access
 from grounded.llm import ModelError
 from grounded.search import Searcher
 from grounded.service import Service
+from grounded.store import Store
 
 RULE = "Submit an expense report within 30 days."
 
@@ -78,3 +79,9 @@ def test_status(ask):
     assert status == {
         "model": "test-model", "passages": 2, "days": [20260101], "readers": ["Team member", "Contractor"],
     }  # fmt: skip
+
+
+def test_status_before_the_first_sync(embedder):
+    service = SimpleNamespace(llm=Says(), store=Store(":memory:"), access=Access(ROOT / "access.yaml"))
+    status = TestClient(create_app(service)).get("/api/status").json()
+    assert (status["passages"], status["days"]) == (0, [])

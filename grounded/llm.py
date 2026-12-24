@@ -67,7 +67,14 @@ class OpenAICompatible:
                 for line in r.iter_lines():
                     if not line.startswith("data:") or line.endswith("[DONE]"):
                         continue
-                    choices = json.loads(line[5:]).get("choices") or [{}]
+                    try:
+                        data = json.loads(line[5:])
+                        error, choices = data.get("error"), data.get("choices") or [{}]
+                    except (ValueError, AttributeError):
+                        raise ModelError(f"{self.model} sent something unreadable: {line[:300]}") from None
+                    if error:
+                        message = error.get("message") if isinstance(error, dict) else error
+                        raise ModelError(f"{self.model} failed: {message}")
                     reason = choices[0].get("finish_reason") or reason
                     if text := (choices[0].get("delta") or {}).get("content"):
                         yield text

@@ -1,5 +1,6 @@
 import json
 
+import httpx
 import pytest
 from conftest import Says, chunk
 
@@ -94,6 +95,35 @@ def test_sentences_arrive_before_the_answer_is_complete():
     items = stream_items(parts)
     assert next(items) == {"a": "} ] {"}
     assert next(parts)  # the rest had not been read yet
+
+
+@pytest.mark.parametrize("text", ["", "I can't help with that.", '{"answered": true, "sentences": [{"passage": 1, "qu'])
+def test_an_unusable_answer_is_not_the_same_as_no_answer(checker, text):
+    model = Says()
+    model.text = text
+    with pytest.raises(ModelError, match="no usable answer"):
+        answer("When?", results(PASSAGE), model, checker)
+
+
+@pytest.mark.parametrize("cited", [None, "the first", "1", [1]])
+def test_a_strange_passage_number_is_no_problem(checker, cited):
+    out = answer(
+        "When?", results(PASSAGE), Says((cited, "within 24 hours of the injury", "You have 24 hours.")), checker
+    )
+    assert out.sentences[0].passage == 0
+
+
+@pytest.mark.parametrize("line", ['data: {"error": {"message": "out of memory"}}', "data: {broken", "data: [1]"])
+def test_an_error_in_the_middle_of_an_answer_is_reported(monkeypatch, line):
+    good = 'data: {"choices": [{"delta": {"content": "Hello"}}]}'
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, text=f"{good}\n\n{line}\n\n"))
+    monkeypatch.setattr(
+        httpx, "stream", lambda *args, **options: httpx.Client(transport=transport).stream(*args, **options)
+    )
+    parts = OpenAICompatible("http://model/v1", "tiny").stream("", "", {})
+    assert next(parts) == "Hello"
+    with pytest.raises(ModelError, match="tiny"):
+        next(parts)
 
 
 def test_an_unreachable_model_gives_a_clear_error():

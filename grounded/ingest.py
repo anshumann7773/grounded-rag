@@ -124,6 +124,7 @@ class Changes:
     added: int
     returned: int
     removed: int
+    regrouped: int = 0  # passages that other readers may see now, because the access rules changed
 
 
 def sync(
@@ -133,13 +134,16 @@ def sync(
     wanted = {c.id: c for c in chunks}
     probe = embedder.query("dimensions")
     store.create(len(probe))
+    if store.has_changes_after(day):
+        raise ValueError(f"the index already has a newer version, so an older one ({day}) can't be added any more")
+    regrouped = store.regroup(access.group)
     current = store.current_ids()
     returned = store.reopen(wanted.keys() - current)
     fresh = [c for id, c in wanted.items() if id not in current and id not in returned]
     store.add(fresh, cache.embed(fresh, embedder), [access.group(c.page) for c in fresh], day) if fresh else None
     gone = current - wanted.keys()
     store.close(gone, day)
-    return Changes(len(wanted), len(fresh), len(returned), len(gone))
+    return Changes(len(wanted), len(fresh), len(returned), len(gone), regrouped)
 
 
 def day_number(day: date) -> int:
