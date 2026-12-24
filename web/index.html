@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grounded: answers you can check</title>
+  <meta name="description" content="Ask GitLab's public handbook. Every sentence of the answer is checked against the passage it comes from.">
+  <link rel="icon" href="icon.svg">
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p><a class="name" href="./">Grounded</a> <span>Answers from a company handbook, each sentence checked against its source</span></p>
+    <nav>
+      <a href="results.html">Measured results</a>
+      <a href="https://github.com/anshumann7773/grounded-rag">Code</a>
+    </nav>
+  </header>
+
+  <form id="ask" class="ask" autocomplete="off">
+    <label class="hidden" for="question">Your question</label>
+    <input id="question" name="question" type="text" minlength="3" maxlength="500" required
+           placeholder="Ask GitLab's handbook">
+    <button type="submit">Ask</button>
+    <label class="choice">Asked by <select id="reader" name="reader"></select></label>
+    <label class="choice">Handbook as of <select id="on" name="on"></select></label>
+  </form>
+
+  <main id="main">
+    <section class="answer" aria-label="Answer">
+      <p id="notice" class="notice" hidden></p>
+      <div id="examples" class="examples"></div>
+      <div id="reply" hidden>
+        <h1 id="asked"></h1>
+        <p id="state" class="state" role="status"></p>
+        <p id="sentences" class="sentences" aria-live="polite"></p>
+        <div id="removed" class="removed" hidden></div>
+      </div>
+    </section>
+    <aside class="source" aria-label="Source">
+      <article id="sheet" class="sheet" tabindex="-1" hidden></article>
+    </aside>
+    <section id="trace" class="trace" aria-labelledby="trace-title" hidden></section>
+  </main>
+
+  <footer>
+    <p>The documents are <a href="https://gitlab.com/gitlab-com/content-sites/handbook">GitLab's public handbook</a>,
+      used under its MIT licence. This project is not connected to GitLab. The two kinds of reader are made up,
+      to show how access control works.</p>
+  </footer>
+</body>
+</html>
