@@ -126,5 +126,45 @@
    "number": 25,
    "support": 85
   }
+ },
+ "answers": {
+  "model": "Qwen3.5 4B",
+  "right": {
+   "value": 0.7,
+   "low": 0.5833,
+   "high": 0.8167,
+   "n": 60
+  },
+  "rightUnchecked": {
+   "value": 0.8167,
+   "low": 0.7167,
+   "high": 0.9,
+   "n": 60
+  },
+  "wrong": {
+   "value": 0.05,
+   "low": 0.0,
+   "high": 0.1167,
+   "n": 60
+  },
+  "silent": {
+   "value": 0.25,
+   "low": 0.15,
+   "high": 0.3667,
+   "n": 60
+  },
+  "refused": {
+   "value": 0.95,
+   "low": 0.85,
+   "high": 1.0,
+   "n": 20
+  },
+  "refusedUnchecked": {
+   "value": 0.95,
+   "low": 0.85,
+   "high": 1.0,
+   "n": 20
+  },
+  "seconds": 38.1
  }
 }

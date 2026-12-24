@@ -29,12 +29,15 @@ if (r.answers) {
   const a = r.answers;
   section("Are the answers right?", [
     `The same questions, answered by ${a.model}. An answer counts as right when it contains the key fact.`,
+    `The check has a price. ${Math.round(a.rightUnchecked.value * a.right.n - a.right.value * a.right.n)} right answers ` +
+    `were held back because the small models doubted them. The app lists them below the answer as taken out, with the reason.`,
     `The second group asks things the handbook does not say, such as the wifi password of an office. ` +
     `The right reaction is to say so.`,
   ], (panel) => {
     dots(panel, "Questions the handbook answers", [
       { name: "Right answer", ...a.right },
-      { name: "No answer given", ...a.silent },
+      { name: "No answer shown", ...a.silent },
+      { name: "Wrong answer shown", ...a.wrong },
     ]);
     dots(panel, "Questions it does not answer", [
       { name: "Declined, with the check", ...a.refused },
