@@ -2,6 +2,10 @@
 
 Ask a company's documents a question. Every sentence of the answer comes with the exact words it rests on, and a sentence that its source doesn't support is taken out before anyone relies on it.
 
+**[Try it in your browser](https://anshumann7773.github.io/grounded-rag/)** (recorded answers, and a live search that runs on your own computer)
+
+![A question, its answer, and the passage it rests on with the exact words marked](docs/screenshot.png)
+
 The documents are a real company's: [GitLab's public handbook](https://gitlab.com/gitlab-com/content-sites/handbook), 4,467 pages about pay, holidays, incidents, hiring, security and everything else.
 
 ## What it does
@@ -26,7 +30,18 @@ The documents are a real company's: [GitLab's public handbook](https://gitlab.co
 | Both, merged by rank | 52% | 83% |
 | Both, merged and reranked | **77%** | **90%** |
 
-The citation check was tried on 92 true sentences and 92 with one wrong detail. It kept 95% of the true ones and caught 92% of the false ones. Comparing numbers alone would have caught 27%.
+Then the whole system, with a small model (Qwen3.5 4B) that runs on a laptop:
+
+| | |
+| --- | --- |
+| Right answer | **70%** |
+| No answer shown | 25% |
+| Wrong answer shown | 5% |
+| Declines when the handbook has no answer (20 other questions) | 95% |
+
+The check costs something: it held back 7 of the 60 answers although they were right. A larger model has not been measured.
+
+The citation check was also tried by itself, on 92 true sentences and 92 with one wrong detail. It kept 95% of the true ones and caught 92% of the false ones. Comparing numbers alone would have caught 27%.
 
 With 60 questions, the 95% interval is about 8 to 14 points to each side. The results page of the app shows it for every number, and lists what these tests don't cover. To measure again:
 
@@ -47,7 +62,9 @@ docker compose up -d
 docker compose exec app python -m grounded sync 2026-12-23
 ```
 
-Then open http://localhost:8000. The first sync downloads the handbook, the models (about 350 MB) and vectors that were computed before, so it takes minutes, not an hour.
+Then open http://localhost:8000. The first sync downloads the handbook and vectors that were computed before, so it takes minutes, not an hour. The first question downloads the small models for reranking and checking, about 600 MB.
+
+On a MacBook Air (M2) an answer from the local model takes about 20 seconds. Use a computer with 16 GB of memory for that. With 8 GB it works, but everything else slows down. With an API key, 8 GB is enough.
 
 To ask about earlier versions too, index them oldest first:
 

@@ -28,6 +28,12 @@ A model that made something up will often agree with itself. The two judges are 
 
 They were chosen because they fail differently. One marks single words it doubts, the other judges the whole sentence. The average of the two was better than either alone. The threshold is the plain 0.5 and was not tuned.
 
+In whole answers the check is stricter than in that test. With a 4B model it held back 7 right answers out of 60, mostly short ones such as "The weekly support call for Europe is held on Thursday", where the source says "EMEA". On the practice questions I tried four other ways to ask the judges, and none kept more true sentences without letting more false ones through, so the check stayed as it was.
+
+## How answers are counted
+
+Each question has a pattern for its key fact, such as `31 days`. After reading all 60 answers I widened two patterns that had rejected a right answer in other words ("does not need approval"). A wrong answer is one that is shown and lacks the key fact.
+
 ## Why removed sentences are shown
 
 Hiding them would look better and be less honest. A reader who sees that a sentence was removed, and why, can open the source and decide.
