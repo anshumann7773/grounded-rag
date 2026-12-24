@@ -1,11 +1,8 @@
-// Where answers come from: the server when there is one. The public page has none,
-// so it shows answers recorded from it, and searches for any other question itself.
+// Where answers come from: the server when there is one. The public page has none
+// (tools/build_site.sh marks it with data-recorded), so it shows answers recorded from it, and searches for any other question itself.
 
 export async function connect() {
-  try {
-    const response = await fetch("api/status");
-    if (response.ok && response.headers.get("content-type")?.includes("json")) return new Live(await response.json());
-  } catch { /* No server: this is the public demo. */ }
+  if (!("recorded" in document.documentElement.dataset)) return new Live(await (await fetch("api/status")).json());
   const recorded = await (await fetch("demo/index.json")).json();
   return new Recorded(recorded);
 }
@@ -57,7 +54,7 @@ class Recorded {
   async load(progress) {
     this.worker ??= new Worker(new URL("live/worker.js", import.meta.url), { type: "module" });
     this.worker.onmessage = ({ data }) => {
-      if (data.progress) return progress(data.progress);
+      if (data.progress) return this.ready || progress(data.progress);
       const call = this.waiting.get(data.id);
       if (data.error) call.fail(new Error(data.error));
       else if (data.partial) call.partial(data.partial);
