@@ -4,6 +4,7 @@ const root = document.getElementById("report");
 const r = await (await fetch("results.json")).json();
 const percent = (x) => `${Math.round(x * 100)}%`;
 const count = (x) => x.toLocaleString("en");
+const cases = (share) => Math.round(share.value * share.n);
 
 const { steps } = r.retrieval;
 add(root, "h1").textContent = "What it gets right, and what it doesn't";
@@ -29,19 +30,18 @@ if (r.answers) {
   const a = r.answers;
   section("Are the answers right?", [
     `The same questions, answered by ${a.model}. An answer counts as right when it contains the key fact.`,
-    `The check has a price. ${Math.round(a.rightUnchecked.value * a.right.n - a.right.value * a.right.n)} right answers ` +
-    `were held back because the small models doubted them. The app lists them below the answer as taken out, with the reason.`,
-    `The second group asks things the handbook does not say, such as the wifi password of an office. ` +
+    `The check stopped ${cases(a.wrongUnchecked) - cases(a.wrong)} of ${cases(a.wrongUnchecked)} wrong answers and held back ` +
+    `${cases(a.rightUnchecked) - cases(a.right)} right ones, so it pays off only where a wrong answer costs much more than a missing one. ` +
+    `The app lists what was held back below the answer, with the reason.`,
+    `The last group asks things the handbook does not say, such as the wifi password of an office. ` +
     `The right reaction is to say so.`,
   ], (panel) => {
-    dots(panel, "Questions the handbook answers", [
-      { name: "Right answer", ...a.right },
-      { name: "No answer shown", ...a.silent },
-      { name: "Wrong answer shown", ...a.wrong },
-    ]);
-    dots(panel, "Questions it does not answer", [
-      { name: "Declined, with the check", ...a.refused },
-      { name: "Declined, model alone", ...a.refusedUnchecked },
+    dots(panel, "Right answers", [{ name: "With the check", ...a.right }, { name: "Model alone", ...a.rightUnchecked }]);
+    dots(panel, "Wrong answers shown", [{ name: "With the check", ...a.wrong }, { name: "Model alone", ...a.wrongUnchecked }]);
+    dots(panel, "No answer shown", [{ name: "With the check", ...a.silent }, { name: "Model alone", ...a.silentUnchecked }]);
+    dots(panel, "Declined, when the handbook has no answer", [
+      { name: "With the check", ...a.refused },
+      { name: "Model alone", ...a.refusedUnchecked },
     ]);
   });
 }
