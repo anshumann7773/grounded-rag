@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!grounded
+!web
+!access.yaml
+**/__pycache__

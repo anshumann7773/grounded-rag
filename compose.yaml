@@ -1,0 +1,28 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: [index:/qdrant/storage]
+
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # The model that writes the answers. Without a key: Ollama on this computer.
+      GROUNDED_LLM: ${GROUNDED_LLM:-}
+      GROUNDED_LLM_MODEL: ${GROUNDED_LLM_MODEL:-}
+      GROUNDED_LLM_URL: ${GROUNDED_LLM_URL:-http://host.docker.internal:11434/v1}
+      GROUNDED_LLM_KEY: ${GROUNDED_LLM_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: [data:/app/data, models:/app/models]
+    depends_on: [qdrant]
+    restart: unless-stopped
+
+volumes:
+  index:
+  data:
+  models:
