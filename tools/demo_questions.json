@@ -1,0 +1,8 @@
+[
+  {"question": "I got hurt at work. How quickly do I have to tell the absence team?"},
+  {"question": "How long is maternity leave in France for twins?"},
+  {"question": "How long is maternity leave in France for twins?", "reader": "Contractor", "label": "The same question, asked by a contractor"},
+  {"question": "How many days after a patch is a security vulnerability made public?"},
+  {"question": "How many days after a patch is a security vulnerability made public?", "on": "2026-04-01", "label": "The same question, with the handbook of 1 April 2026"},
+  {"question": "What is the wifi password in the San Francisco office?"}
+]
