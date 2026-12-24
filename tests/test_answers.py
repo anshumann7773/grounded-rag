@@ -1,0 +1,89 @@
+import json
+
+import pytest
+from conftest import Says, chunk
+
+from grounded.answer import answer, stream_items
+from grounded.checks import find_quote, numbers
+from grounded.llm import ModelError, OpenAICompatible
+from grounded.search import Result
+from grounded.store import Hit
+
+PASSAGE = "Contact the Absence Management team through **Compass** within 24 hours of the injury.\n\nThey will help."
+
+
+def results(*texts):
+    return [Result(Hit(str(i), 0, chunk(t), 0, 0)) for i, t in enumerate(texts)]
+
+
+def test_quotes_are_found_despite_spacing_and_marks():
+    start, end = find_quote("through compass within 24 Hours", PASSAGE)
+    assert PASSAGE[start:end] == "through **Compass** within 24 hours"
+
+
+@pytest.mark.parametrize(
+    "quote", ["", "within 48 hours of the injury", "Compass team", "24 hours of the injury and more"]
+)
+def test_made_up_quotes_are_not_found(quote):
+    assert find_quote(quote, PASSAGE) is None
+
+
+def test_a_long_quote_may_miss_one_word():
+    quote = "Contact the Absence Management team through Compass within 24 hours of injury"
+    start, end = find_quote(quote, PASSAGE)
+    assert PASSAGE[start:end].endswith("of the injury")
+
+
+def test_numbers_have_many_spellings():
+    assert {"5000", "2", "3", "31"} <= numbers("$5,000 within two weeks of March 31")
+
+
+def test_a_good_sentence_passes(checker):
+    out = answer("When?", results(PASSAGE), Says((1, "within 24 hours of the injury", "You have 24 hours.")), checker)
+    assert out.found and not out.removed
+    assert out.sentences[0].passage == 0
+
+
+@pytest.mark.parametrize(
+    ("quote", "sentence", "problem"),
+    [
+        ("within 48 hours of the injury", "You have to report it quickly.", "quote"),
+        ("within 24 hours of the injury", "You have 48 hours.", "number"),
+    ],
+)
+def test_bad_sentences_are_removed(checker, quote, sentence, problem):
+    out = answer("When?", results(PASSAGE), Says((1, quote, sentence)), checker)
+    assert not out.found and out.removed[0].check.problems == [problem]
+
+
+def test_the_support_model_can_remove_a_sentence(checker):
+    checker.support = lambda sentence, passage, heading="": (0.1, [(0, 3)])
+    out = answer("When?", results(PASSAGE), Says((1, "within 24 hours", "You have 24 hours.")), checker)
+    assert out.removed[0].check.problems == ["support"] and out.removed[0].check.doubted == [(0, 3)]
+
+
+def test_a_wrong_citation_is_corrected(checker):
+    found = results("Something else.", PASSAGE)
+    for cited in (1, 7, -3):
+        out = answer("When?", found, Says((cited, "within 24 hours of the injury", "You have 24 hours.")), checker)
+        assert out.sentences[0].passage == 1
+
+
+def test_no_passages_and_no_sentences_mean_no_answer(checker):
+    assert not answer("When?", [], None, checker).found
+    assert not answer("When?", results(PASSAGE), Says(answered=False), checker).found
+
+
+def test_sentences_arrive_before_the_answer_is_complete():
+    text = json.dumps({"answered": True, "sentences": [{"a": "} ] {"}, {"a": 'x"y'}]})
+    first_end = text.index("},") + 1
+    parts = iter([text[:first_end], text[first_end:]])
+    items = stream_items(parts)
+    assert next(items) == {"a": "} ] {"}
+    assert next(parts)  # the rest had not been read yet
+
+
+def test_an_unreachable_model_gives_a_clear_error():
+    model = OpenAICompatible("http://127.0.0.1:9/v1", "none")
+    with pytest.raises(ModelError, match="Can't reach the model"):
+        list(model.stream("", "", {}))
