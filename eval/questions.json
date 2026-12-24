@@ -340,7 +340,7 @@
    "quote": "\"Isolation\" refers to dependency isolation (preventing version conflicts), not filesystem isolation.",
    "answer": "No. It isolates dependencies to prevent version conflicts, not the file system.",
    "wrong_answer": "Yes. It isolates both the dependencies and the file system, like a Docker container.",
-   "key": "not (the )?(file ?system)|\\bno\\b"
+   "key": "not (isolate )?(the )?(file ?system)|\\bno\\b"
   },
   {
    "split": "test",
@@ -772,7 +772,7 @@
    "quote": "as EOC you have the authority - without requiring further permission - to Block Users as needed in order to mitigate the incident",
    "answer": "No. During an S1 or S2 with wider user impact the EOC may block users without further permission.",
    "wrong_answer": "Yes. The EOC needs the Incident Manager's written permission before blocking users.",
-   "key": "\\bno\\b|without"
+   "key": "\\bno\\b|without|not need"
   },
   {
    "split": "test",

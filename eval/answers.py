@@ -68,6 +68,7 @@ def report(rows: list[tuple[dict, dict]]) -> dict:
     result = {
         "right": share([right(q, r["kept"]) for q, r in known]),
         "rightUnchecked": share([right(q, all) for (q, _), all in zip(known, everything)]),
+        "wrong": share([bool(r["kept"]) and not right(q, r["kept"]) for q, r in known]),
         "silent": share([not r["kept"] for _, r in known]),
         "refused": share([not r["kept"] for r in unknown]),
         "refusedUnchecked": share([not r["kept"] and not r["removed"] for r in unknown]),
