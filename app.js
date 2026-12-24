@@ -29,7 +29,7 @@ async function start() {
   const { status, examples } = backend;
   options($("reader"), status.readers.map((r) => [r, r]));
   const days = status.days.map(iso).reverse();
-  options($("on"), days.map((day, i) => [i ? day : "", i ? nice(day) : `today (${nice(day)})`]));
+  options($("on"), days.map((day, i) => [i ? day : "", i ? nice(day) : `latest (${nice(day)})`]));
   if (status.recorded) {
     notice(`These answers were recorded from the running system on ${nice(status.recordedOn)}. ${status.model} wrote them. ` +
       "Ask anything else, and this page searches the handbook itself, in your browser.");
@@ -77,7 +77,7 @@ async function go(body, remember = true) {
   $("sentences").replaceChildren();
   $("removed").hidden = $("sheet").hidden = $("trace").hidden = true;
   document.querySelectorAll("#examples a").forEach((a) => current(a, isCurrent(a.dataset, body)));
-  if (backend.needsLoading?.(body)) return offerSearch(body);
+  if (backend.needsLoading?.(body)) return offerSearch();
   $("reply").classList.add("busy");
   state(`Searching ${backend.status.passages.toLocaleString("en")} passages`);
 
@@ -98,8 +98,8 @@ async function go(body, remember = true) {
 }
 
 // The public page asks before it downloads the search.
-function offerSearch(body) {
-  state("To look this up, the page has to load its search first: about 80 MB, kept in your browser for next time. ");
+function offerSearch(problem = "") {
+  state(`${problem}To look this up, the page has to load its search first: about 80 MB, kept in your browser for next time. `);
   const button = add($("state"), "button", "load");
   button.type = "button";
   button.textContent = "Load the search";
@@ -111,7 +111,8 @@ function offerSearch(body) {
       go(read(), false);
     } catch (error) {
       $("reply").classList.remove("busy");
-      state(`The search could not be loaded. ${error.message}`, "error");
+      console.warn(error);
+      offerSearch("The search could not be loaded. Check your connection and try again. ");
     }
   });
 }
