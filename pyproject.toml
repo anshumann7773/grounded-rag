@@ -14,7 +14,7 @@ dependencies = [
     "pyyaml>=6.0",
     "qdrant-client>=1.15",
     "snowballstemmer>=2.2",
-    "tokenizers>=0.21",
+    "tokenizers>=0.21,<1",
     "uvicorn>=0.30",
 ]
 
