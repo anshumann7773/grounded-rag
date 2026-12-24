@@ -3,7 +3,7 @@ import json
 import pytest
 from conftest import Says, chunk
 
-from grounded.answer import answer, stream_items
+from grounded.answer import answer, repeats, stream_items
 from grounded.checks import find_quote, numbers
 from grounded.llm import ModelError, OpenAICompatible
 from grounded.search import Result
@@ -54,6 +54,19 @@ def test_a_good_sentence_passes(checker):
 def test_bad_sentences_are_removed(checker, quote, sentence, problem):
     out = answer("When?", results(PASSAGE), Says((1, quote, sentence)), checker)
     assert not out.found and out.removed[0].check.problems == [problem]
+
+
+@pytest.mark.parametrize(
+    ("text", "again"),
+    [
+        ("Patched vulnerabilities are made public after 90 days.", True),
+        ("Vulnerabilities are made public after 30 days.", False),
+        ("Vulnerabilities are not made public before 90 days.", False),
+        ("The security team writes to the reporter first.", False),
+    ],
+)
+def test_the_same_thing_is_not_said_twice(text, again):
+    assert repeats(text, "Security vulnerabilities are made public 90 days after a patch.") is again
 
 
 def test_the_support_model_can_remove_a_sentence(checker):
