@@ -376,7 +376,7 @@
    "quote": "As of FY24 Q3 ClickHouse is available for use with GitLab.com.",
    "answer": "ClickHouse has been available for use with GitLab.com since FY24 Q3.",
    "wrong_answer": "ClickHouse has been available for use with GitLab.com since FY22 Q1.",
-   "key": "FY24"
+   "key": "FY24|fiscal year 2024"
   },
   {
    "split": "dev",

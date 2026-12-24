@@ -12,7 +12,7 @@ The documents are a real company's: [GitLab's public handbook](https://gitlab.co
 
 - **Hybrid search.** One search by meaning and one by keywords, merged by rank, then reread by a third model. People ask "I got hurt at work, who do I tell?", but they also ask about `severity::2`.
 - **Cuts that respect the page.** A passage never crosses a heading it doesn't belong to, lists are cut between items, and a table that is split repeats its header.
-- **Checked citations.** The model has to copy a quote for each sentence. Then three tests run: the quote must be in the source word for word, every number in the sentence must be in the source, and two small models, separate from the writer, must agree that the source says so.
+- **Checked citations.** The model has to copy a quote for each sentence. Then three tests run: the quote must be in the source word for word (only case, spacing and punctuation may differ), every number in the sentence must be in the source, its heading or your question, and two small models, separate from the writer, must agree that the source says so.
 - **It can say no.** When the passages don't answer the question, there is no answer.
 - **Access control inside the search.** A passage that a reader may not see is never found, so it can't leak into an answer.
 - **Any day in the past.** Passages are closed, not overwritten, when a page changes. You can ask what the rule was in April.
@@ -32,14 +32,14 @@ The documents are a real company's: [GitLab's public handbook](https://gitlab.co
 
 Then the whole system, with a small model (Qwen3.5 4B) that runs on a laptop:
 
-| | |
-| --- | --- |
-| Right answer | **70%** |
-| No answer shown | 25% |
-| Wrong answer shown | 5% |
-| Declines when the handbook has no answer (20 other questions) | 95% |
+| | With the check | Without it |
+| --- | --- | --- |
+| Right answer | **70%** | 83% |
+| No answer shown | 25% | 8% |
+| Wrong answer shown | **5%** | 8% |
+| Declines when the handbook has no answer (20 other questions) | 95% | 95% |
 
-The check costs something: it held back 7 of the 60 answers although they were right. A larger model has not been measured.
+Does the check pay off? In this test it stopped 2 of 5 wrong answers and held back 8 right ones. That pays off only where a wrong answer costs much more than a missing one. Five wrong answers are too few to say more. What is held back isn't lost: the app lists it under the answer, with the reason. A larger model has not been measured.
 
 The citation check was also tried by itself, on 92 true sentences and 92 with one wrong detail. It kept 95% of the true ones and caught 92% of the false ones. Comparing numbers alone would have caught 27%.
 

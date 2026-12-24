@@ -2,7 +2,7 @@
 
 Three independent tests, because a language model can fail in different ways:
 1. The quote must really be in the passage, word for word.
-2. Every number in the sentence must appear in the passage.
+2. Every number in the sentence must appear in the passage, in its heading, or in the question.
 3. A small model, separate from the one that wrote the answer, must agree that
    the passage supports the sentence. It also marks the words it doubts.
 """
@@ -10,7 +10,6 @@ Three independent tests, because a language model can fail in different ways:
 import math
 import re
 from dataclasses import dataclass, field
-from difflib import SequenceMatcher
 
 import numpy as np
 
@@ -37,12 +36,8 @@ class Check:
     doubted: list[tuple[int, int]] = field(default_factory=list)
 
 
-def find_quote(quote: str, passage: str, close_enough: float = 0.9) -> tuple[int, int] | None:
-    """Where the quote stands in the passage. Case, spacing and punctuation may differ, words may not.
-
-    A quote of eight words or more may miss or change a word or two, such as a
-    dropped footnote mark. The reader is always shown the passage's own words.
-    """
+def find_quote(quote: str, passage: str) -> tuple[int, int] | None:
+    """Where the quote stands in the passage. Case, spacing and punctuation may differ, words may not."""
     wanted = [m[0].lower() for m in WORD.finditer(quote)]
     words = list(WORD.finditer(passage))
     have = [m[0].lower() for m in words]
@@ -50,18 +45,9 @@ def find_quote(quote: str, passage: str, close_enough: float = 0.9) -> tuple[int
     if not size:
         return None
     for i in range(len(have) - size + 1):
-        if have[i] == wanted[0] and have[i : i + size] == wanted:
+        if have[i : i + size] == wanted:
             return words[i].start(), words[i + size - 1].end()
-    if size < 8:
-        return None
-    blocks = [b for b in SequenceMatcher(None, have, wanted, autojunk=False).get_matching_blocks() if b.size]
-    if not blocks:
-        return None
-    first, last = blocks[0], blocks[-1]
-    length = last.a + last.size - first.a
-    if 2 * sum(b.size for b in blocks) / (length + size) < close_enough:
-        return None
-    return words[first.a].start(), words[last.a + last.size - 1].end()
+    return None
 
 
 def numbers(text: str) -> set[str]:

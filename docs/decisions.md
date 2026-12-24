@@ -18,7 +18,7 @@ The two searches look at the question and the passage separately. A reranker rea
 
 ## Why the quote comes before the sentence
 
-The model must fill in a form: passage number, quote, sentence, in that order. With the quote already written, the sentence can lean on it. A quote is also something that can be checked without any model: it is in the passage or it isn't.
+The model must fill in a form: passage number, quote, sentence, in that order. With the quote already written, the sentence can lean on it. A quote is also something that can be checked without any model: it is in the passage or it isn't. Only case, spacing and punctuation may differ. An earlier version let a long quote differ by a word or two, and so accepted "may carry over" where the source says "may not carry over". With the strict rule, the 60 test questions lose one sentence, from a quote that skipped the number of a list item. No measured share changes.
 
 If the quote is real but the number of the passage is wrong, the citation is corrected instead of thrown away.
 
@@ -28,11 +28,11 @@ A model that made something up will often agree with itself. The two judges are 
 
 They were chosen because they fail differently. One marks single words it doubts, the other judges the whole sentence. The average of the two was better than either alone. The threshold is the plain 0.5 and was not tuned.
 
-In whole answers the check is stricter than in that test. With a 4B model it held back 7 right answers out of 60, mostly short ones such as "The weekly support call for Europe is held on Thursday", where the source says "EMEA". On the practice questions I tried four other ways to ask the judges, and none kept more true sentences without letting more false ones through, so the check stayed as it was.
+In whole answers the check is stricter than in that test. With a 4B model it held back 8 right answers out of 60 and stopped 2 of the 5 wrong ones. The right ones were mostly short ones such as "The weekly support call for Europe is held on Thursday", where the source says "EMEA". On the practice questions I tried four other ways to ask the judges, and none kept more true sentences without letting more false ones through, so the check stayed as it was.
 
 ## How answers are counted
 
-Each question has a pattern for its key fact, such as `31 days`. After reading all 60 answers I widened two patterns that had rejected a right answer in other words ("does not need approval"). A wrong answer is one that is shown and lacks the key fact.
+Each question has a pattern for its key fact, such as `31 days`. After reading all 60 answers I widened three patterns that had rejected a right answer in other words ("does not need approval", "fiscal year 2024" for "FY24"). A wrong answer is one that is shown and lacks the key fact.
 
 ## Why removed sentences are shown
 

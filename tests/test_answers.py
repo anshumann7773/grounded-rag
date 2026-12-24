@@ -29,10 +29,18 @@ def test_made_up_quotes_are_not_found(quote):
     assert find_quote(quote, PASSAGE) is None
 
 
-def test_a_long_quote_may_miss_one_word():
-    quote = "Contact the Absence Management team through Compass within 24 hours of injury"
-    start, end = find_quote(quote, PASSAGE)
-    assert PASSAGE[start:end].endswith("of the injury")
+@pytest.mark.parametrize("changed", ["may carry over", "may not carry over more than 15", "may never carry over"])
+def test_a_long_quote_may_not_change_a_single_word(changed):
+    rule = "Team members who leave in the middle of the year {} days of unused leave to the next one."
+    passage = rule.format("may not carry over")
+    assert find_quote(passage, passage)
+    assert find_quote(rule.format(changed), passage) is None
+
+
+def test_a_number_may_come_from_the_question_or_the_heading(checker):
+    assert checker.check("Your 45 days are fine.", "They will help", PASSAGE, question="Are 45 days fine?").supported
+    assert checker.check("In 2026 they help.", "They will help", PASSAGE, heading="Leave in 2026").supported
+    assert checker.check("Your 45 days are fine.", "They will help", PASSAGE).problems == ["number"]
 
 
 def test_numbers_have_many_spellings():

@@ -136,9 +136,9 @@
    "n": 60
   },
   "rightUnchecked": {
-   "value": 0.8167,
-   "low": 0.7167,
-   "high": 0.9,
+   "value": 0.8333,
+   "low": 0.7333,
+   "high": 0.9167,
    "n": 60
   },
   "wrong": {
@@ -147,10 +147,22 @@
    "high": 0.1167,
    "n": 60
   },
+  "wrongUnchecked": {
+   "value": 0.0833,
+   "low": 0.0167,
+   "high": 0.15,
+   "n": 60
+  },
   "silent": {
    "value": 0.25,
    "low": 0.15,
    "high": 0.3667,
+   "n": 60
+  },
+  "silentUnchecked": {
+   "value": 0.0833,
+   "low": 0.0167,
+   "high": 0.1667,
    "n": 60
   },
   "refused": {
