@@ -7,12 +7,13 @@ from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from grounded import answer
+from grounded.files import DownloadError
 from grounded.ingest import day_number
 from grounded.llm import ModelError
 from grounded.search import Result
@@ -43,7 +44,10 @@ def create_app(service: Service | None = None) -> FastAPI:
 
     @app.post("/api/search")
     def search(body: Question) -> dict:
-        return found(service, body)[1]
+        try:
+            return found(service, body)[1]
+        except DownloadError as error:
+            raise HTTPException(503, str(error)) from error
 
     @app.post("/api/ask")
     def ask(body: Question) -> StreamingResponse:
@@ -88,7 +92,7 @@ def events(service: Service, body: Question) -> Iterator[str]:
         for sentence in answer.write(body.question, results, service.llm, service.checker):
             yield event("sentence", answer.as_dict(sentence))
         yield event("done", {"milliseconds": round((time.perf_counter() - start) * 1000)})
-    except ModelError as error:
+    except (ModelError, DownloadError) as error:
         yield event("failed", {"message": str(error)})
     except Exception:
         log.exception("Could not answer")

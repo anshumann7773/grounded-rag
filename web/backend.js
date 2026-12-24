@@ -46,9 +46,10 @@ class Recorded {
     return this.examples.find(same);
   }
 
-  // True when a question needs the search in the browser, which has to be loaded first.
+  // True when a question needs the search in the browser, which has to be loaded first. It has only the latest version,
+  // so a question about an older day goes straight to ask(), which says so.
   needsLoading(body) {
-    return !this.recording(body) && !this.ready;
+    return !body.on && !this.recording(body) && !this.ready;
   }
 
   async load(progress) {

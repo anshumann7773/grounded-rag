@@ -39,6 +39,12 @@ class Service:
     def checker(self) -> Checker:
         return Checker()
 
+    def fetch_models(self) -> None:
+        """Download every small model, so that the first question doesn't have to wait for them."""
+        for model in (self.embedder, self.searcher.reranker, self.checker.span_model, self.checker.claim_model):
+            if model:
+                model.fetch()
+
     @cached_property
     def llm(self):
         return llm.from_environment()

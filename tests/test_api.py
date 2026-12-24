@@ -6,6 +6,7 @@ from conftest import ROOT, Says, chunk
 from fastapi.testclient import TestClient
 
 from grounded.api import create_app
+from grounded.files import DownloadError
 from grounded.ingest import Access
 from grounded.llm import ModelError
 from grounded.search import Searcher
@@ -85,3 +86,15 @@ def test_status_before_the_first_sync(embedder):
     service = SimpleNamespace(llm=Says(), store=Store(":memory:"), access=Access(ROOT / "access.yaml"))
     status = TestClient(create_app(service)).get("/api/status").json()
     assert (status["passages"], status["days"]) == (0, [])
+
+
+def test_a_model_that_cannot_be_downloaded_is_explained(ask):
+    def refused(*args):
+        raise DownloadError("https://example.test/x", "it answered with error 429", 429)
+
+    ask(Says())
+    ask.service.searcher.search = refused
+    [(name, data)] = ask(Says())
+    assert name == "failed" and "example.test: it answered with error 429" in data["message"]
+    response = TestClient(create_app(ask.service)).post("/api/search", json={"question": "When are expenses due?"})
+    assert response.status_code == 503 and "example.test" in response.json()["detail"]

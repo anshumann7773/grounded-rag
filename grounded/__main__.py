@@ -5,6 +5,7 @@ import sys
 from datetime import date
 
 from grounded import answer
+from grounded.files import DownloadError
 from grounded.ingest import VectorCache, day_number, download, read_chunks, sync
 from grounded.llm import ModelError
 from grounded.service import DATA, Service
@@ -30,7 +31,7 @@ def main() -> None:
     service = Service()
     try:
         {"sync": run_sync, "search": run_search, "ask": run_ask, "serve": run_serve}[args.command](service, args)
-    except ModelError as error:
+    except (ModelError, DownloadError) as error:
         sys.exit(str(error))
 
 
@@ -49,6 +50,7 @@ def run_sync(service: Service, args) -> None:
         )
         if changes.regrouped:
             print(f"  {changes.regrouped:,} moved to another group of readers")
+    service.fetch_models()
 
 
 def _search(service: Service, args):

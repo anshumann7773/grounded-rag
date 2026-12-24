@@ -1,16 +1,17 @@
 """Keep the search index in step with the documents."""
 
 import io
+import json
 import tarfile
 import time
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-import httpx
 import numpy as np
 import yaml
 
+from grounded import files
 from grounded.chunks import Chunk, chunk_page
 from grounded.models import Embedder
 from grounded.pages import read_page
@@ -27,14 +28,10 @@ def download(day: date, target: Path) -> str:
     marker = target / "commit.txt"
     if marker.exists():
         return marker.read_text().strip()
-    with httpx.Client(timeout=180, follow_redirects=True) as client:
-        query = {"until": f"{day.isoformat()}T23:59:59Z", "per_page": 1}
-        response = client.get(f"{PROJECT}/commits", params=query).raise_for_status()
-        commit = response.json()[0]["id"]
-        for folder in FOLDERS:
-            query = {"sha": commit, "path": folder}
-            archive = client.get(f"{PROJECT}/archive.tar.gz", params=query).raise_for_status().content
-            _unpack(archive, target)
+    query = {"until": f"{day.isoformat()}T23:59:59Z", "per_page": 1}
+    commit = json.loads(files.get(f"{PROJECT}/commits", query))[0]["id"]
+    for folder in FOLDERS:
+        _unpack(files.get(f"{PROJECT}/archive.tar.gz", {"sha": commit, "path": folder}), target)
     marker.write_text(commit + "\n")
     return commit
 
@@ -85,11 +82,13 @@ class VectorCache:
         """Start from the published vectors if there are any, which saves about 20 minutes of computing."""
         file = folder / f"vectors-{embedder}.npz"
         if not file.exists():
-            with httpx.Client(timeout=180, follow_redirects=True) as client:
-                response = client.get(f"{VECTORS}/{file.name}")
-            if response.status_code == 200:
+            try:
+                data = files.get(f"{VECTORS}/{file.name}")
                 folder.mkdir(parents=True, exist_ok=True)
-                file.write_bytes(response.content)
+                file.write_bytes(data)
+            except files.DownloadError as error:
+                if error.status != 404:  # Only some models have published vectors
+                    raise
         return cls(file)
 
     def embed(self, chunks: list[Chunk], embedder: Embedder, step: int = 1024) -> np.ndarray:

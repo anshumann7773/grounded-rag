@@ -62,7 +62,7 @@ docker compose up -d
 docker compose exec app python -m grounded sync 2026-12-23
 ```
 
-Then open http://localhost:8000. The first sync downloads the handbook and vectors that were computed before, so it takes minutes, not an hour. The first question downloads the small models for reranking and checking, about 600 MB.
+Then open http://localhost:8000. The first sync downloads the handbook, vectors that were computed before, and the small models for search and checking (about 600 MB), so it takes minutes, not an hour. If a download fails, run the same command again.
 
 On a MacBook Air (M2) an answer from the local model takes about 20 seconds. Use a computer with 16 GB of memory for that. With 8 GB it works, but everything else slows down. With an API key, 8 GB is enough.
 

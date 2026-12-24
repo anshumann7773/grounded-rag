@@ -1,16 +1,19 @@
 """The small ONNX models: embeddings, reranking and the support check. All run on the CPU."""
 
 import os
+import threading
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-import httpx
 import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
+from grounded import files
+
 MODEL_DIR = Path(os.environ.get("GROUNDED_MODELS", Path.home() / ".cache" / "grounded-rag"))
+DOWNLOADING = threading.Lock()  # Two questions at once must not write the same file
 
 
 @dataclass(frozen=True)
@@ -23,22 +26,25 @@ class ModelFile:
 
     def fetch(self, name: str) -> Path:
         target = MODEL_DIR / self.repo.split("/")[-1] / name
-        if not target.exists():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            part = target.with_suffix(target.suffix + ".part")
-            url = f"https://huggingface.co/{self.repo}/resolve/{self.revision}/{name}"
-            print(f"Downloading {self.repo} {name}", flush=True)
-            with httpx.stream("GET", url, follow_redirects=True, timeout=60) as response, open(part, "wb") as out:
-                response.raise_for_status()
-                for data in response.iter_bytes(1 << 20):
-                    out.write(data)
-            part.replace(target)
+        with DOWNLOADING:
+            if not target.exists():
+                print(f"Downloading {self.repo} {name}", flush=True)
+                data = files.get(f"https://huggingface.co/{self.repo}/resolve/{self.revision}/{name}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                part = target.with_suffix(target.suffix + ".part")
+                part.write_bytes(data)
+                part.replace(target)
         return target
 
 
 class OnnxModel:
     def __init__(self, source: ModelFile, max_tokens: int, threads: int | None = None):
         self.source, self.max_tokens, self.threads = source, max_tokens, threads
+
+    def fetch(self) -> None:
+        """Download the files now instead of at first use."""
+        self.source.fetch("tokenizer.json")
+        self.source.fetch(self.source.file)
 
     @cached_property
     def tokenizer(self) -> Tokenizer:
