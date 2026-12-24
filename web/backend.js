@@ -84,7 +84,7 @@ class Recorded {
       yield* await (await fetch(`demo/${recording.file}`, { signal })).json();
       return;
     }
-    if (body.on) throw new Error("This public page can only search today's version. Set the handbook to today.");
+    if (body.on) throw new Error("This public page can only search the latest version of the handbook. Choose \"latest\" above, or run the app yourself for older ones.");
     let quote;
     const found = await new Promise((done, fail) => {
       quote = this.call({ task: "search", question: body.question, reader: body.reader }, done);
