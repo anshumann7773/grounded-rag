@@ -116,8 +116,8 @@ function offerSearch(body) {
 
 function showExcerpt({ passage: index, quote_span: span }) {
   if (!view.found.passages.length) return state("No passage that this reader may see matches the question.");
-  state("This is the passage that fits best, with the closest words marked. " +
-    "The public page has no language model, so it finds and quotes, but it doesn't write or check an answer.");
+  state("This passage fits best, with the closest words marked. It may not answer the question: this public page finds " +
+    "and quotes, but it has no language model to write or check an answer. The other passages found are listed below.");
   sheet(index, span ? [{ start: span[0], end: span[1], kind: "quote" }] : [], true);
 }
 
