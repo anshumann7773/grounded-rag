@@ -29,19 +29,21 @@
   </form>
 
   <main id="main">
-    <section class="answer" aria-label="Answer">
-      <p id="notice" class="notice" hidden></p>
-      <div id="examples" class="examples"></div>
-      <div id="reply" hidden>
-        <h1 id="asked"></h1>
-        <p id="state" class="state" role="status"></p>
-        <p id="sentences" class="sentences" aria-live="polite"></p>
-        <div id="removed" class="removed" hidden></div>
-      </div>
-    </section>
-    <aside class="source" aria-label="Source">
-      <article id="sheet" class="sheet" tabindex="-1" hidden></article>
-    </aside>
+    <div class="pair">
+      <section class="answer" aria-label="Answer">
+        <p id="notice" class="notice" hidden></p>
+        <div id="examples" class="examples"></div>
+        <div id="reply" hidden>
+          <h1 id="asked"></h1>
+          <p id="state" class="state" role="status"></p>
+          <p id="sentences" class="sentences" aria-live="polite"></p>
+          <div id="removed" class="removed" hidden></div>
+        </div>
+      </section>
+      <aside class="source" aria-label="Source">
+        <article id="sheet" class="sheet" tabindex="-1" hidden></article>
+      </aside>
+    </div>
     <section id="trace" class="trace" aria-labelledby="trace-title" hidden></section>
   </main>
 
