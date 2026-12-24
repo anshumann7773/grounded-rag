@@ -34,6 +34,7 @@ async function start() {
     notice(`These answers were recorded from the running system on ${nice(status.recordedOn)}. ${status.model} wrote them. ` +
       "Ask anything else, and this page searches the handbook itself, in your browser.");
   }
+  if (!status.passages) notice("The index is still empty. Run python -m grounded sync, and then reload the page.");
   showExamples(examples ?? EXAMPLES.map((question) => ({ question })));
 
   form.addEventListener("submit", (e) => { e.preventDefault(); go(read()); });
@@ -50,6 +51,7 @@ function fromAddress() {
   const question = p.get("q") ?? first?.question;
   $("reader").value = p.get("reader") ?? backend.status.readers[0];
   $("on").value = p.get("on") ?? "";
+  for (const name of ["reader", "on"]) if ($(name).selectedIndex < 0) $(name).selectedIndex = 0; // Not in the list.
   $("question").value = question ?? "";
   if (question) go(read(), false);
   else {
