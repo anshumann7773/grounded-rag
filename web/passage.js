@@ -10,6 +10,9 @@ export function passage(text, marks = []) {
     at += line.length + 1;
   }
 
+  // A long line that simply goes on was wrapped by the page's author, so it becomes a space. Offsets stay the same.
+  const shown = text.replace(/([^\n]{60,})\n(?=[^\s|])/g, "$1 ");
+  const counts = new Map(); // Last number of the list at each indent. Markdown allows "1." for every item.
   for (let i = 0; i < lines.length; ) {
     const line = lines[i];
     if (!line.text.trim()) { i++; continue; }
@@ -35,16 +38,28 @@ export function passage(text, marks = []) {
       while (last + 1 < lines.length && plain(lines[last + 1])) last++;
       const block = add(out, "p", item ? "item" : "");
       if (item) {
-        add(block, "span", "bullet").textContent = item[2] === "-" ? "•" : item[2];
+        add(block, "span", "bullet").textContent = bullet(item[2], indent, counts);
       } else if (last === i && line.text.length < 70 && !/[.:;,!?)]$/.test(line.text) && last + 1 < lines.length) {
         block.className = "subhead";
       }
+      if (!item && !indent) counts.clear();
       if (indent) block.style.marginLeft = `${Math.min(indent, 12) * 0.5}em`;
-      fill(block, text, line.start + (item ? item[0].length : indent), lines[last].end, marks);
+      fill(block, shown, line.start + (item ? item[0].length : indent), lines[last].end, marks);
       i = last + 1;
     }
   }
   return out;
+}
+
+function bullet(sign, indent, counts) {
+  for (const deeper of [...counts.keys()]) if (deeper > indent) counts.delete(deeper);
+  if (sign === "-") {
+    counts.delete(indent);
+    return "•";
+  }
+  const number = Math.max(parseInt(sign), (counts.get(indent) ?? 0) + 1);
+  counts.set(indent, number);
+  return `${number}${sign.at(-1)}`;
 }
 
 function cells(line) {

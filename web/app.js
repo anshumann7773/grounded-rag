@@ -162,9 +162,15 @@ function showRemoved() {
 function showDone({ milliseconds }) {
   const kept = view.sentences.length;
   if (kept) {
-    const seconds = (milliseconds / 1000).toFixed(1);
-    state(`${kept === 1 ? "This sentence was" : `All ${kept} sentences were`} checked against the source. ` +
-      `Select ${kept === 1 ? "it" : "one"} to see the words it rests on. Done in ${seconds} seconds.`);
+    const time = backend.status.recorded ? "" : ` Done in ${(milliseconds / 1000).toFixed(1)} seconds.`;
+    const which = ["This sentence was", "Both sentences were"][kept - 1] ?? `All ${kept} sentences were`;
+    state(`${which} checked against the source. Select ${kept === 1 ? "it" : "one"} to see the words it rests on.${time}`);
+    return;
+  }
+  if (view.removed.length) {
+    $("sentences").textContent = "No answer passed the check.";
+    state("The model wrote something, but its source doesn't clearly say so. Read the passage below before you rely on it.");
+    showSource(view.removed[0].passage);
     return;
   }
   $("sentences").textContent = "The handbook doesn't answer this.";
