@@ -3,6 +3,8 @@ services:
     image: qdrant/qdrant:v1.21.0
     environment:
       QDRANT__TELEMETRY_DISABLED: "true"
+    # Only this computer can reach it. Needed when the app runs without Docker.
+    ports: ["127.0.0.1:6333:6333"]
     volumes: [index:/qdrant/storage]
 
   app:
