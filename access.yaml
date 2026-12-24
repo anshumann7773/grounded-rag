@@ -1,0 +1,13 @@
+# Who may read what. The first matching folder decides; everything else is open to everyone.
+# GitLab's handbook is public, so these rules are made up to show how access control works.
+rules:
+  handbook/finance/: staff
+  handbook/legal/: staff
+  handbook/people-policies/: staff
+  handbook/total-rewards/: staff
+default: everyone
+
+# The groups each kind of reader belongs to.
+readers:
+  Team member: [everyone, staff]
+  Contractor: [everyone]
