@@ -1,0 +1,62 @@
+{
+ "status": {
+  "model": "Qwen3.5 4B",
+  "passages": 42413,
+  "days": [
+   20260101,
+   20260401,
+   20260701,
+   20261001,
+   20261223
+  ],
+  "readers": [
+   "Team member",
+   "Contractor"
+  ],
+  "recordedOn": "2026-12-24"
+ },
+ "answers": [
+  {
+   "question": "I got hurt at work. How quickly do I have to tell the absence team?",
+   "reader": "Team member",
+   "on": null,
+   "label": null,
+   "file": "1.json"
+  },
+  {
+   "question": "How long is maternity leave in France for twins?",
+   "reader": "Team member",
+   "on": null,
+   "label": null,
+   "file": "2.json"
+  },
+  {
+   "question": "How long is maternity leave in France for twins?",
+   "reader": "Contractor",
+   "on": null,
+   "label": "The same question, asked by a contractor",
+   "file": "3.json"
+  },
+  {
+   "question": "How many days after a patch is a security vulnerability made public?",
+   "reader": "Team member",
+   "on": null,
+   "label": null,
+   "file": "4.json"
+  },
+  {
+   "question": "How many days after a patch is a security vulnerability made public?",
+   "reader": "Team member",
+   "on": "2026-04-01",
+   "label": "The same question, with the handbook of 1 April 2026",
+   "file": "5.json"
+  },
+  {
+   "question": "What is the wifi password in the San Francisco office?",
+   "reader": "Team member",
+   "on": null,
+   "label": null,
+   "file": "6.json"
+  }
+ ]
+}
