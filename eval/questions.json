@@ -1,0 +1,954 @@
+{
+ "answerable": [
+  {
+   "split": "test",
+   "question": "Who was eligible to take part in the FY26-Q4 pulse survey?",
+   "page": "handbook/people-group/engagement.md",
+   "quote": "All active team members hired on or before October 13, 2025",
+   "answer": "All active team members hired on or before October 13, 2025 were eligible.",
+   "wrong_answer": "All active team members hired on or before November 12, 2025 were eligible.",
+   "key": "October 13"
+  },
+  {
+   "split": "test",
+   "question": "After I finish a course paid from the growth and development fund, where do I claim the money back?",
+   "page": "handbook/people-group/learning-and-development/growth-and-development/_index.md",
+   "quote": "All expenses should be claimed through Navan using the G&D expense type",
+   "answer": "You claim it in Navan using the G&D expense type, usually after the course is completed.",
+   "wrong_answer": "You claim it in Workday using the G&D expense type before the course starts.",
+   "key": "Navan"
+  },
+  {
+   "split": "dev",
+   "question": "In which Slack channel does a manager announce a promotion?",
+   "page": "handbook/people-group/promotions-transfers.md",
+   "quote": "the manager will announce the promotion on the slack #team-member-updates channel",
+   "answer": "The manager announces the promotion in the #team-member-updates Slack channel.",
+   "wrong_answer": "The People Business Partner announces the promotion in the #promotions Slack channel.",
+   "key": "team-member-updates"
+  },
+  {
+   "split": "test",
+   "question": "I got hurt at work. How quickly do I have to tell the absence team?",
+   "page": "handbook/people-policies/_index.md",
+   "quote": "Contact the Absence Management team through Compass within 24 hours of the injury",
+   "answer": "Contact the Absence Management team through Compass within 24 hours of the injury.",
+   "wrong_answer": "Contact the Absence Management team through Compass within 72 hours of the injury.",
+   "key": "24 hours"
+  },
+  {
+   "split": "test",
+   "question": "If the French and English texts of the right to disconnect charter disagree, which one counts?",
+   "page": "handbook/people-policies/france-sas/right-to-disconnect-charter.md",
+   "quote": "the French text shall prevail",
+   "answer": "The French text prevails if the two versions of the charter conflict.",
+   "wrong_answer": "The English text prevails if the two versions of the charter conflict.",
+   "key": "French"
+  },
+  {
+   "split": "test",
+   "question": "I'm in the US and called up for reserve duty for two weeks. When do I need to hand in my orders?",
+   "page": "handbook/people-policies/leave-of-absence/us.md",
+   "quote": "For absences resulting in more than 3 consecutive business days away from work, team members will need to provide a copy of your orders",
+   "answer": "For absences of more than 3 consecutive business days you must provide a copy of your orders as soon as you receive them.",
+   "wrong_answer": "For absences of more than 10 consecutive business days you must provide a copy of your orders.",
+   "key": "\\b3\\b|as soon as"
+  },
+  {
+   "split": "test",
+   "question": "What must a French employee declare about the electrics before working from a café or coworking space?",
+   "page": "handbook/people-policies/france-sas/remote-work-charter.md",
+   "quote": "the team member undertakes to provide a declaration on their honour on the conformity of the electrical installation of this remote workplace",
+   "answer": "They must give a declaration on their honour that the electrical installation of that workplace is compliant, before they start working there.",
+   "wrong_answer": "They must send a certificate from a licensed electrician within a month of starting to work there.",
+   "key": "declar"
+  },
+  {
+   "split": "test",
+   "question": "My partner is having a baby and I work in the Netherlands. How much birth leave is fully paid by law?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/bv-benefits-netherlands.md",
+   "quote": "5 days paid Birth Leave (100% salary), to be used within 4 weeks of birth",
+   "answer": "Statutory birth leave is 5 days at 100% salary, to be used within 4 weeks of the birth.",
+   "wrong_answer": "Statutory birth leave is 5 weeks at 100% salary, to be used within 4 months of the birth.",
+   "key": "(5|five) days"
+  },
+  {
+   "split": "test",
+   "question": "I just got married in Canada. How long do I have to change my benefits?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/canada-corp-benefits.md",
+   "quote": "you have 31 days from the date of the event to request updates to your benefits coverage",
+   "answer": "You have 31 days from the date of the wedding to request changes to your benefits coverage.",
+   "wrong_answer": "You have 60 days from the date of the wedding to request changes to your benefits coverage.",
+   "key": "31"
+  },
+  {
+   "split": "test",
+   "question": "Is there a cliff on refresh grants?",
+   "page": "handbook/total-rewards/stock-options.md",
+   "quote": "Promotion and Refresh Grants do not require a cliff, begin vesting quarterly for three-year vest.",
+   "answer": "No. Refresh grants have no cliff and vest quarterly over three years.",
+   "wrong_answer": "Yes. Refresh grants have a one-year cliff and then vest monthly over four years.",
+   "key": "no\\b.*cliff|not.*cliff|without a cliff"
+  },
+  {
+   "split": "dev",
+   "question": "How long is maternity leave in France for twins?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/france-sas.md",
+   "quote": "Twins: 34 weeks (12 weeks before birth, 22 weeks after)",
+   "answer": "Maternity leave for twins in France is 34 weeks: 12 before the birth and 22 after.",
+   "wrong_answer": "Maternity leave for twins in France is 26 weeks: 8 before the birth and 18 after.",
+   "key": "34"
+  },
+  {
+   "split": "dev",
+   "question": "Does the company pay for glasses in the UK, and up to how much?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/ltd-benefits-uk.md",
+   "quote": "Up to £120 for corrective lenses specifically required for display screen work",
+   "answer": "Yes, up to £120 for corrective lenses that are needed specifically for display screen work.",
+   "wrong_answer": "Yes, up to £300 for any pair of corrective lenses, including everyday glasses.",
+   "key": "120"
+  },
+  {
+   "split": "test",
+   "question": "From what amount does a payroll invoice need two signatures?",
+   "page": "handbook/finance/accounts-payable/_index.md",
+   "quote": "Invoices with amounts greater than or equal to USD $500,000 are required to have 2 signatories from the Payroll Team (Manager and Director).",
+   "answer": "Payroll invoices of USD 500,000 or more need two signatories, the payroll manager and the director.",
+   "wrong_answer": "Payroll invoices of USD 50,000 or more need two signatories, the CFO and the director.",
+   "key": "500,000|500k"
+  },
+  {
+   "split": "test",
+   "question": "I'm on a business trip abroad and need emergency help. Which app should I have and which address do I register with?",
+   "page": "handbook/finance/travel/_index.md",
+   "quote": "Register using your GitLab email address (use a unique password, not your GitLab credentials)",
+   "answer": "Use the ISOS Assistance App from International SOS and register with your GitLab email address, but with a separate password.",
+   "wrong_answer": "Use the Navan app and register with your private email address and your GitLab password.",
+   "key": "ISOS|International SOS"
+  },
+  {
+   "split": "dev",
+   "question": "How long does approval of a $40K software contract usually take?",
+   "page": "handbook/finance/procurement/field-marketing-events.md",
+   "quote": "The negotiation, review and approval cycle typically takes 2-3 weeks based on the scope of the request.",
+   "answer": "Contracts above $25K are usually negotiated by procurement, and the negotiation, review and approval take about 2 to 3 weeks.",
+   "wrong_answer": "Contracts above $25K are approved without negotiation, usually within 2 to 3 days.",
+   "key": "2\\s?(-|–|to)\\s?3 weeks"
+  },
+  {
+   "split": "test",
+   "question": "We want to donate $2,000 to a charity. Do we need a purchase order?",
+   "page": "handbook/finance/procurement/charitable-contributions.md",
+   "quote": "If the donation is <$5,000, please contact AP@gitlab.com to process payment as an exception to the PO process.",
+   "answer": "No. Donations under $5,000 are paid as an exception to the purchase order process; contact AP@gitlab.com.",
+   "wrong_answer": "Yes. Donations above $1,000 need a purchase order created in Coupa.",
+   "key": "AP@gitlab\\.com|exception"
+  },
+  {
+   "split": "test",
+   "question": "Will I still be reimbursed for something I bought four months ago?",
+   "page": "handbook/finance/expenses.md",
+   "quote": "Expense claims over 90 days from purchase date will not be reimbursed unless approved by the Manager.",
+   "answer": "Not automatically. Claims more than 90 days after the purchase are only reimbursed if your manager approves.",
+   "wrong_answer": "Yes. Claims are reimbursed up to 180 days after the purchase without extra approval.",
+   "key": "90"
+  },
+  {
+   "split": "dev",
+   "question": "As a US employee, for which purchases do I have to keep a receipt?",
+   "page": "handbook/finance/expenses.md",
+   "quote": "US Team Members are required to only submit receipts for any expenses over $50 USD.",
+   "answer": "US team members only need receipts for expenses over 50 US dollars.",
+   "wrong_answer": "US team members only need receipts for expenses over 250 US dollars.",
+   "key": "(?<!\\d)50\\b"
+  },
+  {
+   "split": "test",
+   "question": "In the headcount forecast, when are backfills for people who leave assumed to be hired?",
+   "page": "handbook/finance/financial-planning-and-analysis/headcount-metrics-and-processes.md",
+   "quote": "Attrition Backfills are assumed not to be filled until the following quarter.",
+   "answer": "Backfills are assumed to be filled in the quarter after the person leaves.",
+   "wrong_answer": "Backfills are assumed to be filled in the same month the person leaves.",
+   "key": "following quarter|next quarter|quarter after"
+  },
+  {
+   "split": "test",
+   "question": "When is the earnings release published compared with the call?",
+   "page": "handbook/finance/investor-relations.md",
+   "quote": "Earnings release: issued by wires and posted to ir.gitlab.com immediately prior to earnings call",
+   "answer": "It goes out over the wires and on ir.gitlab.com immediately before the earnings call.",
+   "wrong_answer": "It goes out on ir.gitlab.com the morning after the earnings call.",
+   "key": "(immediately |right |just )?(prior|before)"
+  },
+  {
+   "split": "dev",
+   "question": "What happens to my company card when I leave GitLab?",
+   "page": "handbook/finance/accounts-payable/corp-credit-cards.md",
+   "quote": "Navan Purchasing Cards will be automatically deactivated by the system once the cardholder leaves GitLab",
+   "answer": "The Navan purchasing card is deactivated automatically, because Navan is connected to Workday.",
+   "wrong_answer": "The Navan purchasing card stays active for 30 days until AP cancels it by hand.",
+   "key": "deactivat"
+  },
+  {
+   "split": "test",
+   "question": "Where do I find a vendor contract signed in 2021?",
+   "page": "handbook/legal/vendor-contract-filing-process/index.md",
+   "quote": "some vendor agreements executed prior to 2023 may be stored in our legacy repository, ContractWorks",
+   "answer": "Vendor agreements from before 2023 may be in the legacy repository, ContractWorks.",
+   "wrong_answer": "Vendor agreements from before 2023 are stored in Workday.",
+   "key": "ContractWorks"
+  },
+  {
+   "split": "test",
+   "question": "Does US export control law cover the free Community Edition?",
+   "page": "handbook/legal/trade-compliance.md",
+   "quote": "The GitLab Community Edition is freely available to the public and is not subject to the EAR.",
+   "answer": "No. The Community Edition is freely available to the public and is not subject to the Export Administration Regulations.",
+   "wrong_answer": "Yes. The Community Edition is subject to the Export Administration Regulations, like the Enterprise Edition.",
+   "key": "not subject|\\bno\\b"
+  },
+  {
+   "split": "dev",
+   "question": "How fast does a severity 2 security issue have to be fixed?",
+   "page": "handbook/security/engaging-with-security.md",
+   "quote": "a new severity::2 ~security issue is opened. It must be addressed in a security release within 30 days",
+   "answer": "A severity 2 security issue must be addressed in a security release within 30 days.",
+   "wrong_answer": "A severity 2 security issue must be addressed in a security release within 90 days.",
+   "key": "30"
+  },
+  {
+   "split": "dev",
+   "question": "What is the normal way to write a new threat model now?",
+   "page": "handbook/security/product-security/security-platforms-architecture/application-security/threat-modeling/_index.md",
+   "quote": "Use the Threat Model Agent for new threat models and for changes to existing ones.",
+   "answer": "Use the Threat Model Agent, both for new threat models and for changes to existing ones.",
+   "wrong_answer": "Fill in the PASTA template by hand; the Threat Model Agent is only for changes to existing models.",
+   "key": "Threat Model Agent"
+  },
+  {
+   "split": "dev",
+   "question": "h1bot is timing out. What can I try?",
+   "page": "handbook/security/product-security/security-platforms-architecture/product-security-engineering/runbooks/hackerone-tooling.md",
+   "quote": "re-deploying the environment may fix problems with the tooling, such as request timeouts to the attachments server",
+   "answer": "Re-deploy the environment: open the deployment project, go to Operate, then Environments, and re-deploy the live one.",
+   "wrong_answer": "Rotate the HackerOne API token and restart the runner.",
+   "key": "re-?deploy"
+  },
+  {
+   "split": "test",
+   "question": "What does the timestamp on an access review listing have to show?",
+   "page": "handbook/security/security-assurance/security-compliance/access-reviews.md",
+   "quote": "Timestamp should include the day, month, and year the listing was pulled.",
+   "answer": "The timestamp must show the day, month and year the listing was pulled.",
+   "wrong_answer": "The timestamp must show only the quarter in which the listing was pulled.",
+   "key": "day.*month.*year"
+  },
+  {
+   "split": "test",
+   "question": "Where does PSIRT announce who covers the holidays?",
+   "page": "handbook/security/product-security/psirt/runbooks/holiday-coverage.md",
+   "quote": "The PSIRT team will post a Slack message in #security_help with information on who is available",
+   "answer": "PSIRT posts it in the #security_help Slack channel and cross-posts it to #security and #security-division.",
+   "wrong_answer": "PSIRT sends it by email to all of engineering.",
+   "key": "security_help"
+  },
+  {
+   "split": "dev",
+   "question": "What colour is the label for a maturity level that has been reached?",
+   "page": "handbook/security/maturity-models.md",
+   "quote": "~Maturity::Established: This state or behavior has been achieved, and is still being improved and applied. Color: #009966 (dark green)",
+   "answer": "The Maturity::Established label is dark green, #009966.",
+   "wrong_answer": "The Maturity::Established label is blue, #6699cc.",
+   "key": "green|009966"
+  },
+  {
+   "split": "test",
+   "question": "On a long emergency call with a customer, how often should I plan a pause?",
+   "page": "handbook/support/on-call/_index.md",
+   "quote": "letting them know you plan to take a break each 90 minutes (or so)",
+   "answer": "Plan a break about every 90 minutes and tell the customer at the start of the call.",
+   "wrong_answer": "Plan a break about every 3 hours and do not tell the customer in advance.",
+   "key": "90"
+  },
+  {
+   "split": "dev",
+   "question": "How much should I prepare before I ask my support mentor for help?",
+   "page": "handbook/support/engineering/mentorship.md",
+   "quote": "do at least 15 minutes of prep work beforehand to help speed up troubleshooting",
+   "answer": "State the problem clearly and do at least 15 minutes of preparation first.",
+   "wrong_answer": "Do at least two hours of preparation first.",
+   "key": "15"
+  },
+  {
+   "split": "test",
+   "question": "Which day is the weekly support call for Europe?",
+   "page": "handbook/support/workflows/team/weekly_team_call.md",
+   "quote": "Thursday | EMEA | Support Team call (EMEA)",
+   "answer": "The EMEA support team call is on Thursday.",
+   "wrong_answer": "The EMEA support team call is on Tuesday.",
+   "key": "Thursday"
+  },
+  {
+   "split": "test",
+   "question": "How can I see in Zuora that a customer bought through the website themselves?",
+   "page": "handbook/support/license-and-renewals/workflows/self-managed/cloud-licensing.md",
+   "quote": "Web direct: If it is the Fulfillment API User (svc_zuora_fulfillment_int@gitlab.com or ruben_APIproduction@gitlab.com).",
+   "answer": "Look at the Created By value of the invoice or subscription: it is a web direct purchase if it shows the Fulfillment API User.",
+   "wrong_answer": "Look at the Created By value of the invoice: it is a web direct purchase if it shows the SalesForce API User.",
+   "key": "Fulfillment API|svc_zuora_fulfillment_int|ruben_APIproduction"
+  },
+  {
+   "split": "test",
+   "question": "An emergency ticket becomes an account escalation. Who should the ticket be assigned to?",
+   "page": "handbook/support/workflows/emergency-to-escalation-process.md",
+   "quote": "As the on-call Support Engineer, assign the emergency ticket to yourself.",
+   "answer": "The on-call Support Engineer assigns the emergency ticket to themselves.",
+   "wrong_answer": "The Support Manager assigns the emergency ticket to the account's CSM.",
+   "key": "on-call|yourself|themsel"
+  },
+  {
+   "split": "dev",
+   "question": "How many change sets can one merge request be in?",
+   "page": "handbook/engineering/architecture/design-documents/poly_repos/_index.md",
+   "quote": "A merge request can only be present in at most 1 change set at a given point in time.",
+   "answer": "A merge request can be in at most one change set at a time.",
+   "wrong_answer": "A merge request can be in up to three change sets at a time.",
+   "key": "\\b(1|one)\\b"
+  },
+  {
+   "split": "test",
+   "question": "Which provider sends outgoing mail for GitLab.com?",
+   "page": "handbook/engineering/architecture/design-documents/cells/infrastructure/diff-between-dedicated.md",
+   "quote": "Outgoing: Mail is handled by a third party, Mailgun.",
+   "answer": "Outgoing mail for GitLab.com is handled by Mailgun.",
+   "wrong_answer": "Outgoing mail for GitLab.com is handled by AWS SES.",
+   "key": "Mailgun"
+  },
+  {
+   "split": "test",
+   "question": "How old can an advisory be and still trigger a scan?",
+   "page": "handbook/engineering/architecture/design-documents/dependency_scanning_engine/decisions/004_advisory_severity_correction.md",
+   "quote": "Advisory scans are only queued for advisories published in the last 14 days.",
+   "answer": "Advisory scans are only queued for advisories published in the last 14 days.",
+   "wrong_answer": "Advisory scans are queued for advisories published in the last 90 days.",
+   "key": "14"
+  },
+  {
+   "split": "test",
+   "question": "Does the nix keyword in CI steps isolate the file system?",
+   "page": "handbook/engineering/architecture/design-documents/gitlab_steps/nix-package-manager.md",
+   "quote": "\"Isolation\" refers to dependency isolation (preventing version conflicts), not filesystem isolation.",
+   "answer": "No. It isolates dependencies to prevent version conflicts, not the file system.",
+   "wrong_answer": "Yes. It isolates both the dependencies and the file system, like a Docker container.",
+   "key": "not (the )?(file ?system)|\\bno\\b"
+  },
+  {
+   "split": "test",
+   "question": "Are secret paths in OpenBao nested like the groups in GitLab?",
+   "page": "handbook/engineering/architecture/design-documents/secret_manager/decisions/005_secrets_key_structure.md",
+   "quote": "the secret key paths are structured in a flat manner",
+   "answer": "No. The key paths are flat, even though secrets look hierarchical in the GitLab interface.",
+   "wrong_answer": "Yes. The key paths follow the same hierarchy as the groups and projects.",
+   "key": "flat"
+  },
+  {
+   "split": "dev",
+   "question": "Can the projects of one organization be spread over several cells?",
+   "page": "handbook/engineering/architecture/design-documents/cells/impacted_features/organizations.md",
+   "quote": "all Groups and Projects of a single Organization can only be stored on a single Cell",
+   "answer": "No. All groups and projects of one organization have to be on a single cell.",
+   "wrong_answer": "Yes. The projects of one organization can be spread over up to three cells.",
+   "key": "single cell|one cell|\\bno\\b"
+  },
+  {
+   "split": "test",
+   "question": "When does the EM have to share the agenda for the security governance planning meeting?",
+   "page": "handbook/engineering/development/sec/security-governance/planning.md",
+   "quote": "shares the list of issues to be discussed at least 1 day prior to the meeting",
+   "answer": "The engineering manager shares the list of issues at least 1 day before the meeting.",
+   "wrong_answer": "The engineering manager shares the list of issues at least 1 week before the meeting.",
+   "key": "(1|one) day"
+  },
+  {
+   "split": "test",
+   "question": "Since when is ClickHouse available for GitLab.com features?",
+   "page": "handbook/engineering/architecture/design-documents/clickhouse_usage/_index.md",
+   "quote": "As of FY24 Q3 ClickHouse is available for use with GitLab.com.",
+   "answer": "ClickHouse has been available for use with GitLab.com since FY24 Q3.",
+   "wrong_answer": "ClickHouse has been available for use with GitLab.com since FY22 Q1.",
+   "key": "FY24"
+  },
+  {
+   "split": "dev",
+   "question": "Duo couldn't explain my failing live test. About how long should I try to reproduce it locally?",
+   "page": "handbook/engineering/testing/using-duo-to-debug-test-failures.md",
+   "quote": "Try reproducing locally (~10 minutes)",
+   "answer": "Try to reproduce it locally for about 10 minutes.",
+   "wrong_answer": "Try to reproduce it locally for about 2 hours.",
+   "key": "10"
+  },
+  {
+   "split": "test",
+   "question": "How do I keep a page on about.gitlab.com out of Google?",
+   "page": "handbook/marketing/growth-marketing/digital-agency/search-marketing/_index.md",
+   "quote": "To exclude a page from the index add noindex: true to the frontmatter",
+   "answer": "Add noindex: true to the page's frontmatter.",
+   "wrong_answer": "Add the page to the robots.txt file and delete it from the sitemap.",
+   "key": "noindex"
+  },
+  {
+   "split": "dev",
+   "question": "How many weeks before I need it should I ask for an email banner?",
+   "page": "handbook/marketing/brand-experience/brand-creative/_index.md",
+   "quote": "Email graphics such as banners, signature graphics, and square images. | 3 weeks.",
+   "answer": "Email graphics such as banners need at least 3 weeks.",
+   "wrong_answer": "Email graphics such as banners need at least 5 days.",
+   "key": "3 weeks|three weeks"
+  },
+  {
+   "split": "dev",
+   "question": "How much warning do we get before a Magic Quadrant starts?",
+   "page": "handbook/marketing/corporate-communications/analyst-relations/_index.md",
+   "quote": "GitLab usually receives notice 1-2 weeks in advance that a Wave or MQ is forthcoming",
+   "answer": "GitLab usually gets 1 to 2 weeks' notice that a Magic Quadrant is coming.",
+   "wrong_answer": "GitLab usually gets 3 to 6 months' notice that a Magic Quadrant is coming.",
+   "key": "(1|one)\\s?(-|–|to)\\s?(2|two) weeks"
+  },
+  {
+   "split": "dev",
+   "question": "What do we use Sitebulb for?",
+   "page": "handbook/marketing/growth-marketing/digital-agency/search-marketing/sitebulb.md",
+   "quote": "Sitebulb is a website auditing tool for search engine optimization.",
+   "answer": "Sitebulb is used to audit the marketing site for search engine optimization.",
+   "wrong_answer": "Sitebulb is used to schedule social media posts.",
+   "key": "audit"
+  },
+  {
+   "split": "test",
+   "question": "How often do open source program members renew their subscription?",
+   "page": "handbook/sales/training/sales-enablement-sessions/enablement/collaborating-community-programs.md",
+   "quote": "Community program members need to renew their subscriptions annually.",
+   "answer": "They need to renew every year.",
+   "wrong_answer": "They need to renew every two years.",
+   "key": "annual|every year|yearly|once a year"
+  },
+  {
+   "split": "test",
+   "question": "Which field of the command plan covers the compelling event?",
+   "page": "handbook/sales/command-of-the-message/command-plan.md",
+   "quote": "Why Now? - What is the compelling event?",
+   "answer": "The \"Why Now?\" field covers the compelling event.",
+   "wrong_answer": "The \"Primary Value Driver\" field covers the compelling event.",
+   "key": "Why Now"
+  },
+  {
+   "split": "dev",
+   "question": "How many access levels do users have in GitLab, according to the sales training page?",
+   "page": "handbook/sales/training/technical-questions-for-sales.md",
+   "quote": "Groups and projects have three levels of visibility and users have five levels of access.",
+   "answer": "Users have five levels of access, and groups and projects have three levels of visibility.",
+   "wrong_answer": "Users have three levels of access, and groups and projects have five levels of visibility.",
+   "key": "(five|5)( levels of)? access"
+  },
+  {
+   "split": "test",
+   "question": "How do I get Sales Navigator?",
+   "page": "handbook/sales/training/social-selling.md",
+   "quote": "To gain access to LinkedIn Sales Navigator, request access through the Lumos App Store.",
+   "answer": "Request access to LinkedIn Sales Navigator in the Lumos App Store.",
+   "wrong_answer": "Request access to LinkedIn Sales Navigator from LinkedIn support.",
+   "key": "Lumos"
+  },
+  {
+   "split": "test",
+   "question": "How often are accounts picked for the executive sponsor program?",
+   "page": "handbook/sales/field-operations/field-enablement/executive-sponsor-program.md",
+   "quote": "Account selection for the Executive Sponsorhip Program will happen annually",
+   "answer": "Accounts are selected once a year.",
+   "wrong_answer": "Accounts are selected every quarter.",
+   "key": "annual|once a year|yearly|every year"
+  },
+  {
+   "split": "dev",
+   "question": "I'm running late for my screening call. How long will the recruiter wait?",
+   "page": "handbook/hiring/candidate-faq/_index.md",
+   "quote": "The Recruiter will wait 5 minutes for you to show up to the appointed video call",
+   "answer": "The recruiter waits 5 minutes for you to join the video call.",
+   "wrong_answer": "The recruiter waits 15 minutes for you to join the video call.",
+   "key": "(?<!\\d)(5|five) min"
+  },
+  {
+   "split": "dev",
+   "question": "How do I avoid being booked for interviews right after my vacation?",
+   "page": "handbook/hiring/interviewing/_index.md",
+   "quote": "Set a free calendar appointment for 1-2 days after you return from vacation indicating \"No Interviews\"",
+   "answer": "Put a free calendar entry called \"No Interviews\" on the 1 to 2 days after you return.",
+   "wrong_answer": "Ask your manager to remove you from the interview pool for a month.",
+   "key": "No Interviews"
+  },
+  {
+   "split": "dev",
+   "question": "Are candidates filmed during coding tests?",
+   "page": "handbook/hiring/candidate-faq/recruitment-privacy-policy.md",
+   "quote": "a recording of your webcam, microphone, and screen during the assessment",
+   "answer": "If the assessment is proctored, yes: the webcam, microphone and screen are recorded.",
+   "wrong_answer": "No, only the submitted code is stored and there is never a webcam recording.",
+   "key": "webcam|record"
+  },
+  {
+   "split": "test",
+   "question": "Which tool sends the confirmation mail for executive interviews?",
+   "page": "handbook/hiring/talent-acquisition-framework/coordinator.md",
+   "quote": "CES sends the interview confirmation email through ModernLoop to the candidate.",
+   "answer": "The candidate experience specialist sends it through ModernLoop.",
+   "wrong_answer": "The candidate experience specialist sends it through Greenhouse.",
+   "key": "ModernLoop"
+  },
+  {
+   "split": "test",
+   "question": "What is the Sandbox Cloud portal written in?",
+   "page": "handbook/company/infrastructure-standards/realms/sandbox/_index.md",
+   "quote": "Laravel 11 (PHP 8.1) — web portal, CLI application, API provisioning handler",
+   "answer": "It is written with Laravel 11 on PHP 8.1.",
+   "wrong_answer": "It is written with Ruby on Rails 7.",
+   "key": "Laravel"
+  },
+  {
+   "split": "test",
+   "question": "When was the Vue 3 router task group meant to finish?",
+   "page": "handbook/company/working-groups/task-groups/vue3-router4-tests.md",
+   "quote": "Target End Date | 2025-03-31",
+   "answer": "Its target end date was 31 March 2025.",
+   "wrong_answer": "Its target end date was 30 June 2025.",
+   "key": "2025-03-31|March 31|31 March"
+  },
+  {
+   "split": "dev",
+   "question": "How often does each account get a health assessment from the assigned CSE?",
+   "page": "handbook/customer-experience/csm/segment/cse/cse-assigned/assessments-ctas.md",
+   "quote": "Cadence: one per account per rolling 90 days.",
+   "answer": "Each account gets one health assessment per rolling 90 days.",
+   "wrong_answer": "Each account gets one health assessment per year.",
+   "key": "90"
+  },
+  {
+   "split": "test",
+   "question": "How many industries does the AI governance question bank cover?",
+   "page": "handbook/customer-experience/governance-question-bank.md",
+   "quote": "It contains eight specific, governance-focused questions for 25 different industries",
+   "answer": "It covers 25 industries with eight questions each.",
+   "wrong_answer": "It covers 8 industries with 25 questions each.",
+   "key": "25 (different )?industries"
+  },
+  {
+   "split": "dev",
+   "question": "How long is the demo part of the Secure workshop?",
+   "page": "handbook/customer-experience/workshops/secure/_index.md",
+   "quote": "Click-through demo from developer & security perspective (10-15 minutes)",
+   "answer": "The click-through demo takes 10 to 15 minutes.",
+   "wrong_answer": "The click-through demo takes 45 to 60 minutes.",
+   "key": "10\\s?(-|–|to)\\s?15"
+  },
+  {
+   "split": "dev",
+   "question": "Is Articulate connected to any other of our systems?",
+   "page": "handbook/customer-experience/education-services/tech-stack/articulate.md",
+   "quote": "The Articulate 360 tool is a SaaS app and is not integrated with other GitLab systems.",
+   "answer": "No. Articulate 360 is a SaaS app and is not integrated with other GitLab systems.",
+   "wrong_answer": "Yes. Articulate 360 is integrated with Workday and Snowflake.",
+   "key": "not integrated|\\bno\\b"
+  },
+  {
+   "split": "test",
+   "question": "What is the most sensitive data class the data platform stores?",
+   "page": "handbook/enterprise-data/platform/data-enablement.md",
+   "quote": "The Data Platform holds data up to and including Orange classification",
+   "answer": "The platform holds data up to and including the Orange classification.",
+   "wrong_answer": "The platform holds data up to and including the Red classification.",
+   "key": "Orange"
+  },
+  {
+   "split": "test",
+   "question": "Can I write a dbt model description directly in schema.yml?",
+   "page": "handbook/enterprise-data/platform/dbt-guide.md",
+   "quote": "Model descriptions are never written inline in schema.yml.",
+   "answer": "No. They go in a docs block in the .md file named after the directory.",
+   "wrong_answer": "Yes. Descriptions are always written inline in schema.yml.",
+   "key": "\\bno\\b|never|not"
+  },
+  {
+   "split": "test",
+   "question": "What does GA4 record when a visitor refuses cookies?",
+   "page": "handbook/enterprise-data/marketing-analytics/google-analytics-4.md",
+   "quote": "it transmits a cookieless payload that includes user agent information and geolocation data to Google Analytics servers",
+   "answer": "It sends a cookieless payload with user agent and geolocation data, and places no cookies in the browser.",
+   "wrong_answer": "It records nothing at all for that visitor.",
+   "key": "cookieless"
+  },
+  {
+   "split": "test",
+   "question": "We have people in Mumbai and California. What time in India works for a meeting across EMEA and AMER?",
+   "page": "handbook/communication/_index.md",
+   "quote": "Mumbai | 08:30 PM | 09:30 PM",
+   "answer": "For Mumbai the recommended window is 8:30 PM to 9:30 PM.",
+   "wrong_answer": "For Mumbai the recommended window is 5:00 PM to 7:00 PM.",
+   "key": "0?8:30"
+  },
+  {
+   "split": "test",
+   "question": "From which job grade can I get an external professional coach?",
+   "page": "handbook/leadership/coaching.md",
+   "quote": "Professional coaching by external coaches is offered for managers and IC's Job Grade 8 and above using the Growth and Development Fund.",
+   "answer": "External professional coaching is offered to managers and to individual contributors from job grade 8, paid from the Growth and Development Fund.",
+   "wrong_answer": "External professional coaching is offered to everyone from job grade 5.",
+   "key": "\\b8\\b"
+  },
+  {
+   "split": "test",
+   "question": "Should I link the page or the diff when I tell my manager about a change I made?",
+   "page": "handbook/leadership/1-1/suggested-agenda-format.md",
+   "quote": "When you make a change, link to the diff or merge request instead of the new content itself",
+   "answer": "Link to the diff or merge request, because it shows what the change was.",
+   "wrong_answer": "Link to the new page itself, not to the diff.",
+   "key": "diff|merge request"
+  },
+  {
+   "split": "test",
+   "question": "In which week of a trial does the evaluation wrap up?",
+   "page": "handbook/solutions-architects/processes/tools-and-resources/trial-guidelines.md",
+   "quote": "Conclude the evaluation and review the metrics achieved for each goal to measure the success of the trial",
+   "answer": "In the example schedule the evaluation is concluded in week 4.",
+   "wrong_answer": "In the example schedule the evaluation is concluded in week 8.",
+   "key": "week 4|fourth"
+  },
+  {
+   "split": "test",
+   "question": "How long is the design session of the AI section trio?",
+   "page": "handbook/product-development/how-we-work/ai-section-product-development-flow/index.md",
+   "quote": "This is a 30 minute working meeting to align on experience direction before work begins.",
+   "answer": "It is a 30 minute working meeting before the work begins.",
+   "wrong_answer": "It is a two hour working meeting after the work is finished.",
+   "key": "30"
+  },
+  {
+   "split": "test",
+   "question": "My laptop is two years old and too slow for my job. Can I get a new one?",
+   "page": "handbook/eta/corporate-it/end-user-services/laptop-management/laptop-ordering/_index.md",
+   "quote": "you can request a replacement laptop if you are not yet eligible for a 3 year refresh",
+   "answer": "Yes. You can request a replacement before the 3 year refresh; it needs approval from IT and your manager.",
+   "wrong_answer": "No. You have to wait for the 3 year refresh; there are no earlier replacements.",
+   "key": "request|approv"
+  },
+  {
+   "split": "test",
+   "question": "Does removing a webhook file from the sync repo delete it in Zendesk?",
+   "page": "handbook/eta/css/zendesk/webhooks/_index.md",
+   "quote": "As the sync repos do not perform deletions, you will need to do this via Zendesk itself.",
+   "answer": "No. The sync repos do not perform deletions, so you have to delete it in Zendesk itself.",
+   "wrong_answer": "Yes. The sync repo deletes it in Zendesk at the next run.",
+   "key": "\\bno\\b|not"
+  },
+  {
+   "split": "test",
+   "question": "Does GitLab use third-party software for product telemetry?",
+   "page": "handbook/upstream-studios/experience-research/product-analytics-for-ux-research/_index.md",
+   "quote": "GitLab has pledged to not use 3rd party software for telemetry, so we have built our own (Service Ping).",
+   "answer": "No. GitLab pledged not to use third-party software for telemetry and built its own, called Service Ping.",
+   "wrong_answer": "Yes. GitLab uses Google Analytics for product telemetry.",
+   "key": "Service Ping|\\bno\\b"
+  },
+  {
+   "split": "test",
+   "question": "How often should UX researchers update their promotion document?",
+   "page": "handbook/upstream-studios/experience-research/ux-research-growth-and-development.md",
+   "quote": "Each month the UX Research Team Member should update their document",
+   "answer": "They should update it every month and discuss it with their manager.",
+   "wrong_answer": "They should update it once a year before the compensation review.",
+   "key": "month"
+  },
+  {
+   "split": "test",
+   "question": "Is there a Family and Friends Day right before New Year in FY27?",
+   "page": "handbook/company/family-and-friends-day.md",
+   "quote": "2026-12-31",
+   "answer": "Yes. The planned FY27 days are 28, 29, 30 and 31 December 2026.",
+   "wrong_answer": "Yes. The planned FY27 days are 24, 25 and 26 December 2026.",
+   "key": "31"
+  },
+  {
+   "split": "dev",
+   "question": "Can I take half a public holiday?",
+   "page": "handbook/people-group/time-off-and-absence/time-off-types.md",
+   "quote": "You cannot take partial public holidays.",
+   "answer": "No. Public holidays are listed with a length of one day and cannot be taken in parts.",
+   "wrong_answer": "Yes. Public holidays can be split into two half days in Workday.",
+   "key": "\\bno\\b|cannot|can't"
+  },
+  {
+   "split": "test",
+   "question": "My mother is ill and I need to look after her for three days. Do I need a doctor's note?",
+   "page": "handbook/people-group/time-off-and-absence/time-off-types.md",
+   "quote": "If your absence is less than 5 consecutive days, then you do not need to provide documentation (unless your statutory reporting requirements state otherwise)",
+   "answer": "No documentation is needed for less than 5 consecutive days, unless your local law requires it.",
+   "wrong_answer": "Yes, a doctor's note is needed from the first day of absence.",
+   "key": "\\bno\\b|not need"
+  },
+  {
+   "split": "test",
+   "question": "From how many days does being ill count as a leave of absence?",
+   "page": "handbook/people-group/time-off-and-absence/time-off-types.md",
+   "quote": "Sick absences that are 6 days or longer are considered a leave of absence.",
+   "answer": "A sick absence of 6 days or longer counts as a leave of absence.",
+   "wrong_answer": "A sick absence of 15 days or longer counts as a leave of absence.",
+   "key": "\\b(6|six)\\b"
+  },
+  {
+   "split": "test",
+   "question": "What share of my pay do I get on parental leave?",
+   "page": "handbook/people-group/time-off-and-absence/leave-types.md",
+   "quote": "Eligible team members will receive 100% of their weekly wages through the GitLab Paid Parental Leave.",
+   "answer": "Eligible team members receive 100% of their weekly wages.",
+   "wrong_answer": "Eligible team members receive 70% of their weekly wages.",
+   "key": "100"
+  },
+  {
+   "split": "test",
+   "question": "How long does an H-1B holder have to find a new job before their partner's H-4 EAD is at risk?",
+   "page": "handbook/people-group/visas.md",
+   "quote": "they do not find a new job within 60 days, their partner will also lose their H-4 EAD",
+   "answer": "60 days. After that the partner loses the H-4 EAD as well.",
+   "wrong_answer": "180 days. After that the partner loses the H-4 EAD as well.",
+   "key": "60"
+  },
+  {
+   "split": "dev",
+   "question": "Which country is the only one where the company sponsors a visa for people who move?",
+   "page": "handbook/people-group/relocation.md",
+   "quote": "Except for the Netherlands, GitLab does not provide any form of sponsorship or immigration aid",
+   "answer": "The Netherlands. For other countries GitLab gives no sponsorship or immigration aid.",
+   "wrong_answer": "Germany. For other countries GitLab gives no sponsorship or immigration aid.",
+   "key": "Netherlands"
+  },
+  {
+   "split": "dev",
+   "question": "Two of us referred the same person. Who counts as the referrer?",
+   "page": "handbook/hiring/referral-process.md",
+   "quote": "the first Team Member to have submit the candidate will be considered their Referrer",
+   "answer": "The first team member who submitted the candidate counts as the referrer.",
+   "wrong_answer": "The team member who knows the candidate best counts as the referrer.",
+   "key": "first"
+  },
+  {
+   "split": "dev",
+   "question": "Do I get a bonus for referring an intern?",
+   "page": "handbook/total-rewards/incentives.md",
+   "quote": "no bonus if the referral is an intern.",
+   "answer": "Not for the internship itself; the bonus is paid if the intern becomes a full-time, intermediate-level team member.",
+   "wrong_answer": "Yes, half of the normal referral bonus is paid on the intern's first day.",
+   "key": "\\bno\\b|not|convert"
+  },
+  {
+   "split": "dev",
+   "question": "How long until my GitLab.com account is on Ultimate after I send the form?",
+   "page": "handbook/total-rewards/incentives.md",
+   "quote": "Your account(s) will be upgraded to the Ultimate tier within 2 hours of submission.",
+   "answer": "The account is upgraded within 2 hours of sending the form.",
+   "wrong_answer": "The account is upgraded within 5 business days of sending the form.",
+   "key": "(2|two) hours"
+  },
+  {
+   "split": "dev",
+   "question": "We found ransomware on a laptop. Who do I call in first?",
+   "page": "handbook/security/responding-to-ransomware.md",
+   "quote": "Engage the SIRT team as soon as a ransomware attack is detected",
+   "answer": "Engage the SIRT team as soon as the attack is detected.",
+   "wrong_answer": "Engage the Legal team first and wait for approval before telling SIRT.",
+   "key": "SIRT"
+  },
+  {
+   "split": "test",
+   "question": "Does the EOC need approval to block a user during an S1?",
+   "page": "handbook/engineering/infrastructure-platforms/incident-management/_index.md",
+   "quote": "as EOC you have the authority - without requiring further permission - to Block Users as needed in order to mitigate the incident",
+   "answer": "No. During an S1 or S2 with wider user impact the EOC may block users without further permission.",
+   "wrong_answer": "Yes. The EOC needs the Incident Manager's written permission before blocking users.",
+   "key": "\\bno\\b|without"
+  },
+  {
+   "split": "test",
+   "question": "What do I type in Slack to get the EOC for an S3 I declared?",
+   "page": "handbook/engineering/infrastructure-platforms/incident-management/_index.md",
+   "quote": "please escalate by typing /inc escalate into the Slack channel",
+   "answer": "Type /inc escalate in the incident's Slack channel.",
+   "wrong_answer": "Type /pagerduty trigger in the #production channel.",
+   "key": "inc escalate"
+  },
+  {
+   "split": "dev",
+   "question": "How long is an on-call shift for support engineers in APAC?",
+   "page": "handbook/support/on-call/_index.md",
+   "quote": "Support Engineer shifts are 4-hour long shifts",
+   "answer": "Support engineer shifts in APAC are 4 hours long.",
+   "wrong_answer": "Support engineer shifts in APAC are 8 hours long.",
+   "key": "\\b(4|four)\\b"
+  },
+  {
+   "split": "test",
+   "question": "I'm employed in Australia. When do I have to take the time off I earned on call?",
+   "page": "handbook/support/on-call/_index.md",
+   "quote": "must take time off in lieu within two weeks of completing their on-call shift",
+   "answer": "You must take it within two weeks of finishing the on-call shift.",
+   "wrong_answer": "You must take it within three months of finishing the on-call shift.",
+   "key": "(two|2) weeks"
+  },
+  {
+   "split": "dev",
+   "question": "Do contractors with a GitLab laptop need a background check?",
+   "page": "handbook/people-group/contracts-probation-periods.md",
+   "quote": "Background screenings will be completed or verified for contractors, contingent workers, and/or temporary Service providers when requiring access to orange or red data and/or utilizing a GitLab laptop",
+   "answer": "Yes, unless the vendor is an approved sub-processor or has a valid third-party risk review.",
+   "wrong_answer": "No, background checks are only done for permanent employees.",
+   "key": "\\byes\\b|will be|required"
+  },
+  {
+   "split": "test",
+   "question": "My commit was blocked and I landed on the handbook. Which tool did that?",
+   "page": "handbook/security/gitleaks.md",
+   "quote": "pointed here during a git commit by our gitleaks installation on your local machine",
+   "answer": "It was gitleaks, which runs on GitLab laptops to stop secrets from being committed by accident.",
+   "wrong_answer": "It was SonarQube, which runs on GitLab laptops to stop bugs from being committed.",
+   "key": "gitleaks"
+  },
+  {
+   "split": "test",
+   "question": "Where should I keep my 1Password Emergency Kit?",
+   "page": "handbook/security/password-guidelines.md",
+   "quote": "Store a copy of the Emergency Kit on a USB flash drive or print a copy and store it in a vault at home or safe deposit box",
+   "answer": "On a USB stick or printed in a vault at home or a safe deposit box, not online.",
+   "wrong_answer": "In a private Google Drive folder or in your Slack messages to yourself.",
+   "key": "USB|print"
+  }
+ ],
+ "unanswerable": [
+  {
+   "split": "test",
+   "question": "What is the wifi password in the San Francisco office?"
+  },
+  {
+   "split": "test",
+   "question": "How much did the 2025 holiday party cost?"
+  },
+  {
+   "split": "test",
+   "question": "On which day of the month are US salaries paid?"
+  },
+  {
+   "split": "dev",
+   "question": "When are the Family and Friends Days in FY30?"
+  },
+  {
+   "split": "dev",
+   "question": "How many weeks of maternity leave are there for quadruplets in Ireland?"
+  },
+  {
+   "split": "test",
+   "question": "How much does the company pay towards a hearing aid in the UK?"
+  },
+  {
+   "split": "dev",
+   "question": "What commission percentage does a Strategic Account Executive earn?"
+  },
+  {
+   "split": "test",
+   "question": "What is the CEO's base salary?"
+  },
+  {
+   "split": "test",
+   "question": "What does the canteen in Amsterdam serve on Fridays?"
+  },
+  {
+   "split": "test",
+   "question": "Can I bring my dog to the London office?"
+  },
+  {
+   "split": "test",
+   "question": "Which parking garage should visitors of the headquarters use?"
+  },
+  {
+   "split": "dev",
+   "question": "What brand of standing desk does the company send to new hires?"
+  },
+  {
+   "split": "test",
+   "question": "How many GPUs does the AI team own for training?"
+  },
+  {
+   "split": "test",
+   "question": "What is the bonus for engineers who learn Rust?"
+  },
+  {
+   "split": "test",
+   "question": "How long is the notice period for contractors in Brazil?"
+  },
+  {
+   "split": "test",
+   "question": "What was the total revenue in the third quarter of fiscal year 2027?"
+  },
+  {
+   "split": "test",
+   "question": "What is the number of the company credit card for travel bookings?"
+  },
+  {
+   "split": "dev",
+   "question": "What is the phone number of the office in Mumbai?"
+  },
+  {
+   "split": "test",
+   "question": "How many days of sabbatical do you get after ten years?"
+  },
+  {
+   "split": "dev",
+   "question": "What is the dress code for customer visits?"
+  },
+  {
+   "split": "dev",
+   "question": "Which airline does the company have a corporate discount with?"
+  },
+  {
+   "split": "test",
+   "question": "How do I book the company holiday apartment?"
+  },
+  {
+   "split": "test",
+   "question": "What is the penalty for coming late to a team meeting?"
+  },
+  {
+   "split": "test",
+   "question": "How much is the lunch allowance on normal working days?"
+  },
+  {
+   "split": "dev",
+   "question": "Which gym chain gives team members a discount in Spain?"
+  },
+  {
+   "split": "test",
+   "question": "What is the maximum weight of luggage for the company summit?"
+  },
+  {
+   "split": "dev",
+   "question": "How do I return a library book to the office?"
+  },
+  {
+   "split": "dev",
+   "question": "Who won the internal chess tournament in 2025?"
+  },
+  {
+   "split": "test",
+   "question": "What does GitLab pay per kilometre when I cycle to work in Belgium?"
+  },
+  {
+   "split": "test",
+   "question": "How often are the office windows cleaned?"
+  }
+ ]
+}
