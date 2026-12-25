@@ -9,8 +9,8 @@ const cases = (share) => Math.round(share.value * share.n);
 const { steps } = r.retrieval;
 add(root, "h1").textContent = "What it gets right, and what it doesn't";
 add(root, "p", "lead").textContent =
-  `Every number here comes from a script in the project. The questions were written before the system was measured, ` +
-  `and the ones used to choose settings are kept apart from the ones reported.`;
+  `Every number here comes from a script in the project. The questions used to choose the search settings are ` +
+  `kept apart from the ones reported here. After a first test with 60 questions, 129 new ones were added.`;
 
 section("Does the search find the right passage?", [
   `${steps.meaning.top6.n} questions, each with one known sentence in the handbook that answers it, ` +
