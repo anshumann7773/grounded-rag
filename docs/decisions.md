@@ -18,7 +18,7 @@ The two searches look at the question and the passage separately. A reranker rea
 
 ## Why the quote comes before the sentence
 
-The model must fill in a form: passage number, quote, sentence, in that order. With the quote already written, the sentence can lean on it. A quote is also something that can be checked without any model: it is in the passage or it isn't. Only case, spacing and punctuation may differ. An earlier version let a long quote differ by a word or two, and so accepted "may carry over" where the source says "may not carry over". With the strict rule, the 60 test questions lose one sentence, from a quote that skipped the number of a list item. No measured share changes.
+The model must fill in a form: passage number, quote, sentence, in that order. With the quote already written, the sentence can lean on it. A quote is also something that can be checked without any model: it is in the passage or it isn't. Only case, spacing and punctuation may differ. An earlier version let a long quote differ by a word or two, and so accepted "may carry over" where the source says "may not carry over". The strict rule costs little: with the 4B model, 4 of 266 sentences fail it.
 
 If the quote is real but the number of the passage is wrong, the citation is corrected instead of thrown away.
 
@@ -28,13 +28,23 @@ A model that made something up will often agree with itself. The two judges are 
 
 They were chosen because they fail differently. One marks single words it doubts, the other judges the whole sentence. The average of the two was better than either alone. The threshold is the plain 0.5 and was not tuned.
 
-In whole answers the check is stricter than in that test. With a 4B model it held back 8 right answers out of 60 and stopped 2 of the 5 wrong ones. The right ones were mostly short ones such as "The weekly support call for Europe is held on Thursday", where the source says "EMEA". On the practice questions I tried four other ways to ask the judges, and none kept more true sentences without letting more false ones through, so the check stayed as it was.
+## Why the judges mark a sentence and don't remove it
+
+At first they could remove it. By themselves they looked good enough for that: they catch 93% of made-up mistakes. In whole answers they were not. With 189 questions, they took away 15 right answers of a 4B model, 17 of a 9B model and 20 of a 35B model, and did not lower the number of wrong ones. With the 9B model they even added 3 wrong ones: the sentence that answered the question was removed, and a side remark stayed behind as the answer.
+
+There are two reasons. A model's own mistakes are not like the made-up ones: it copies a real sentence that belongs to another country or another team, so sentence and source agree. And the judges doubt short, true sentences such as "The weekly support call for Europe is held on Thursday", where the source says "EMEA".
+
+A quote and a number can be compared exactly, so those tests still remove a sentence. The judges give an opinion, so the reader gets to see it: the sentence stays, marked "not confirmed". This was decided with the test questions themselves, after a test with 60 of them had already pointed the same way. The smaller practice set has too few such cases to decide it.
 
 ## How answers are counted
 
-Each question has a pattern for its key fact, such as `31 days`. After reading all 60 answers I widened three patterns that had rejected a right answer in other words ("does not need approval", "fiscal year 2024" for "FY24"). A wrong answer is one that is shown and lacks the key fact.
+Each question has a pattern for its key fact, such as `31 days`. A wrong answer is one that is shown and lacks the key fact.
 
-## Why removed sentences are shown
+A pattern can be unfair in both directions, so the answers of all three models were read next to it. Some patterns rejected a right answer in other words ("6-hour" for "6 hours") and were widened. Others accepted too much, for example a word that was already in the question, and were tightened. A test now makes sure that repeating the question never counts as right. The patterns are the same for every model.
+
+The questions were written by an AI model that looked at randomly chosen passages, from as many different pages as possible. The ones for choosing settings are kept apart.
+
+## Why removed sentences are still listed
 
 Hiding them would look better and be less honest. A reader who sees that a sentence was removed, and why, can open the source and decide.
 

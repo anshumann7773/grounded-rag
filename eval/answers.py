@@ -4,6 +4,8 @@
 
 An answer is right when it contains the key fact, a pattern written with each
 question. Answers are kept in data/answers-<model>.jsonl, so a run can be continued.
+Each is counted three times: as the model wrote it, as the app shows it, and as it
+would look if the judges could remove a sentence too.
 """
 
 import argparse
@@ -12,11 +14,14 @@ import re
 import statistics
 import time
 
-from common import QUESTIONS, save, share
+from common import QUESTIONS, load, save, share
 
 from grounded import answer
 from grounded.service import DATA, Service
 from grounded.store import Scope
+
+# Which failed tests take a sentence out of the answer.
+UNCHECKED, SHOWN, STRICT = set(), {"quote", "number"}, {"quote", "number", "support"}
 
 
 def main() -> None:
@@ -36,13 +41,14 @@ def main() -> None:
         with file.open("a") as out:
             out.write(json.dumps(row) + "\n")
         print(
-            f"{i}/{len(questions)} {row['seconds']:.0f} s  {q['question']}\n    {' '.join(row['kept']) or '-'}",
+            f"{i}/{len(questions)} {row['seconds']:.0f} s  {q['question']}\n    {' '.join(texts(row, SHOWN)) or '-'}",
             flush=True,
         )
 
     result = report([(q, done[q["question"]]) for q in questions])
     if args.save:
-        save("answers", {"model": args.save, **result})
+        others = [a for a in load("answers", []) if a["model"] != args.save]
+        save("answers", [*others, {"model": args.save, **result}])
 
 
 def ask(service: Service, question: str) -> dict:
@@ -51,10 +57,13 @@ def ask(service: Service, question: str) -> dict:
     reply = answer.answer(question, results, service.llm, service.checker)
     return {
         "question": question,
-        "kept": [s.text for s in reply.sentences],
-        "removed": [[s.text, s.check.problems] for s in reply.removed],
+        "sentences": [[s.text, s.check.problems] for s in reply.sentences + reply.removed],
         "seconds": time.perf_counter() - start,
     }
+
+
+def texts(row: dict, removing: set[str]) -> list[str]:
+    return [text for text, problems in row["sentences"] if not removing & set(problems)]
 
 
 def report(rows: list[tuple[dict, dict]]) -> dict:
@@ -64,26 +73,33 @@ def report(rows: list[tuple[dict, dict]]) -> dict:
     def right(q: dict, sentences: list[str]) -> bool:
         return bool(re.search(q["key"], " ".join(sentences), re.I))
 
-    everything = [r["kept"] + [text for text, _ in r["removed"]] for _, r in known]
+    def count(removing: set[str]) -> dict:
+        answers = [(q, texts(r, removing)) for q, r in known]
+        return {
+            "right": share([right(q, a) for q, a in answers]),
+            "wrong": share([bool(a) and not right(q, a) for q, a in answers]),
+            "silent": share([not a for _, a in answers]),
+            "refused": share([not texts(r, removing) for r in unknown]),
+        }
+
+    marked: dict[bool, list[bool]] = {True: [], False: []}
+    for q, r in known:
+        shown = texts(r, SHOWN)
+        if shown:
+            marked[len(texts(r, STRICT)) < len(shown)].append(right(q, shown))
+        if not right(q, shown):
+            print(f"not right: {q['question']}\n    want: {q['answer']}\n    got: {r['sentences']}")
+    for r in unknown:
+        if texts(r, SHOWN):
+            print(f"should be silent: {r['question']}\n    got: {r['sentences']}")
     result = {
-        "right": share([right(q, r["kept"]) for q, r in known]),
-        "rightUnchecked": share([right(q, all) for (q, _), all in zip(known, everything)]),
-        "wrong": share([bool(r["kept"]) and not right(q, r["kept"]) for q, r in known]),
-        "wrongUnchecked": share([bool(all) and not right(q, all) for (q, _), all in zip(known, everything)]),
-        "silent": share([not r["kept"] for _, r in known]),
-        "silentUnchecked": share([not all for all in everything]),
-        "refused": share([not r["kept"] for r in unknown]),
-        "refusedUnchecked": share([not r["kept"] and not r["removed"] for r in unknown]),
+        **count(SHOWN),
+        "unchecked": count(UNCHECKED),
+        "strict": count(STRICT),
+        "rightWhenConfirmed": share(marked[False]),
+        "rightWhenMarked": share(marked[True]),
         "seconds": round(statistics.median(r["seconds"] for _, r in rows), 1),
     }
-    for q, r in known:
-        if not right(q, r["kept"]):
-            print(
-                f"not right: {q['question']}\n    want: {q['answer']}\n    kept: {r['kept']}\n    out: {r['removed']}"
-            )
-    for r in unknown:
-        if r["kept"]:
-            print(f"should be silent: {r['question']}\n    kept: {r['kept']}")
     print(json.dumps(result, indent=1))
     return result
 

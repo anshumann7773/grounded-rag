@@ -4,5 +4,6 @@
   {"question": "How long is maternity leave in France for twins?", "reader": "Contractor", "label": "The same question, asked by a contractor"},
   {"question": "How many days after a patch is a security vulnerability made public?"},
   {"question": "How many days after a patch is a security vulnerability made public?", "on": "2026-04-01", "label": "The same question, with the handbook of 1 April 2026"},
+  {"question": "Does GitLab use third-party software for product telemetry?", "label": "A wrong answer that the check marked"},
   {"question": "What is the wifi password in the San Francisco office?"}
 ]

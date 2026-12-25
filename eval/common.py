@@ -15,7 +15,11 @@ def plain(text: str) -> str:
     return " ".join(re.findall(r"\w+", text.lower()))
 
 
-def save(section: str, data: dict) -> None:
+def load(section: str, default):
+    return json.loads(RESULTS.read_text()).get(section, default) if RESULTS.exists() else default
+
+
+def save(section: str, data) -> None:
     results = json.loads(RESULTS.read_text()) if RESULTS.exists() else {}
     results[section] = data
     RESULTS.write_text(json.dumps(results, indent=1) + "\n")

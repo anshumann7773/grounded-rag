@@ -74,7 +74,8 @@ def run_ask(service: Service, args) -> None:
     for sentence in result.sentences:
         chunk = results[sentence.passage].hit.chunk
         start, end = sentence.check.quote_span
-        print(f'{sentence.text}\n    "{" ".join(chunk.text[start:end].split())}"\n    {chunk.url}\n')
+        note = "" if sentence.check.supported else "  (not confirmed, read the source)"
+        print(f'{sentence.text}{note}\n    "{" ".join(chunk.text[start:end].split())}"\n    {chunk.url}\n')
     for sentence in result.removed:
         print(f"Removed ({', '.join(sentence.check.problems)}): {sentence.text}")
 

@@ -78,10 +78,11 @@ def test_the_same_thing_is_not_said_twice(text, again):
     assert repeats(text, "Security vulnerabilities are made public 90 days after a patch.") is again
 
 
-def test_the_support_model_can_remove_a_sentence(checker):
+def test_the_judges_mark_a_sentence_but_do_not_remove_it(checker):
     checker.support = lambda sentence, passage, heading="": (0.1, [(0, 3)])
     out = answer("When?", results(PASSAGE), Says((1, "within 24 hours", "You have 24 hours.")), checker)
-    assert out.removed[0].check.problems == ["support"] and out.removed[0].check.doubted == [(0, 3)]
+    assert not out.removed and not out.sentences[0].check.supported
+    assert out.sentences[0].check.problems == ["support"] and out.sentences[0].check.doubted == [(0, 3)]
 
 
 def test_a_wrong_citation_is_corrected(checker):

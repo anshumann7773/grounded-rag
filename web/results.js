@@ -27,22 +27,40 @@ section("Does the search find the right passage?", [
 });
 
 if (r.answers) {
-  const a = r.answers;
+  const models = r.answers;
+  const rows = (measure) => models.map((m) => ({ name: m.model, ...m[measure] }));
   section("Are the answers right?", [
-    `The same questions, answered by ${a.model}. An answer counts as right when it contains the key fact.`,
-    `The check stopped ${cases(a.wrongUnchecked) - cases(a.wrong)} of ${cases(a.wrongUnchecked)} wrong answers and held back ` +
-    `${cases(a.rightUnchecked) - cases(a.right)} right ones, so it pays off only where a wrong answer costs much more than a missing one. ` +
-    `The app lists what was held back below the answer, with the reason.`,
-    `The last group asks things the handbook does not say, such as the wifi password of an office. ` +
+    `The same ${models[0].right.n} questions, answered by ${models.length} open models of different size. ` +
+    `Each got the same passages. ` +
+    `An answer counts as right when it contains the key fact.`,
+    `The last group is ${models[0].refused.n} other questions that the handbook does not answer, such as the wifi password of an office. ` +
     `The right reaction is to say so.`,
   ], (panel) => {
-    dots(panel, "Right answers", [{ name: "With the check", ...a.right }, { name: "Model alone", ...a.rightUnchecked }]);
-    dots(panel, "Wrong answers shown", [{ name: "With the check", ...a.wrong }, { name: "Model alone", ...a.wrongUnchecked }]);
-    dots(panel, "No answer shown", [{ name: "With the check", ...a.silent }, { name: "Model alone", ...a.silentUnchecked }]);
-    dots(panel, "Declined, when the handbook has no answer", [
-      { name: "With the check", ...a.refused },
-      { name: "Model alone", ...a.refusedUnchecked },
-    ]);
+    dots(panel, "Right answer shown", rows("right"));
+    dots(panel, "Wrong answer shown", rows("wrong"));
+    dots(panel, "No answer shown", rows("silent"));
+    dots(panel, "Declined, when the handbook has no answer", rows("refused"));
+  });
+
+  section("What should a failed check do?", [
+    "The same answers, counted in three ways. The exact tests, for the quote and the numbers, take a sentence out. " +
+    "The two judge models only mark it as not confirmed. That is what the app does.",
+    "Before this test the judges could take sentences out as well. They removed many right answers and did not lower the number of wrong ones, " +
+    "so that was changed. The change was chosen with these questions, so a new set would be the fairer test of it.",
+    "A mark is a reason to open the source. The last rows show how often an answer was right with and without one.",
+  ], (panel) => {
+    for (const m of models) {
+      const table = add(panel, "table", "counts");
+      const head = add(table, "tr");
+      for (const [i, name] of [m.model, "No check", "The app", "Judges remove"].entries()) add(head, "th", i ? "n" : "").textContent = name;
+      for (const [name, measure] of [["Right", "right"], ["Wrong", "wrong"], ["No answer", "silent"]]) {
+        const tr = add(table, "tr");
+        add(tr, "td").textContent = name;
+        for (const share of [m.unchecked[measure], m[measure], m.strict[measure]]) add(tr, "td", "n").textContent = cases(share);
+      }
+    }
+    dots(panel, "Right, when nothing was marked", rows("rightWhenConfirmed"));
+    dots(panel, "Right, when a sentence was marked", rows("rightWhenMarked"));
   });
 }
 

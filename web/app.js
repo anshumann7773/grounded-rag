@@ -15,6 +15,8 @@ const PROBLEMS = {
   number: "it has a number that is not in the source",
   support: "the source does not clearly say this",
 };
+// These two are facts, so they take a sentence out. The third is the opinion of two small models and only marks it.
+const removed = (s) => s.problems.includes("quote") || s.problems.includes("number");
 
 let backend, running, view;
 
@@ -135,7 +137,7 @@ function showFound(found) {
 }
 
 function showSentence(s) {
-  if (!s.supported) {
+  if (removed(s)) {
     view.removed.push(s);
     return showRemoved();
   }
@@ -144,8 +146,9 @@ function showSentence(s) {
   if (index) $("sentences").append(" ");
   const link = add($("sentences"), "a", "sentence");
   link.href = "#sheet";
-  link.textContent = s.text;
+  fill(link, s.text, 0, s.text.length, s.supported ? [] : s.doubted.map(([start, end]) => ({ start, end, kind: "doubt" })));
   link.addEventListener("click", (e) => { e.preventDefault(); showQuote(index, true); });
+  if (!s.supported) add($("sentences"), "span", "unsure").textContent = " (not confirmed)";
   if (!index) showQuote(0);
 }
 
@@ -166,13 +169,18 @@ function showDone({ milliseconds }) {
   const kept = view.sentences.length;
   if (kept) {
     const time = backend.status.recorded ? "" : ` Done in ${(milliseconds / 1000).toFixed(1)} seconds.`;
+    const unsure = view.sentences.filter((s) => !s.supported).length;
     const which = ["This sentence was", "Both sentences were"][kept - 1] ?? `All ${kept} sentences were`;
-    state(`${which} checked against the source. Select ${kept === 1 ? "it" : "one"} to see the words it rests on.${time}`);
+    const doubt = unsure
+      ? ` The check could not confirm ${kept === 1 ? "it" : unsure === kept ? "them" : unsure === 1 ? "one of them" : `${unsure} of them`}, ` +
+        "so read the source before you rely on it."
+      : "";
+    state(`${which} checked against the source.${doubt} Select ${kept === 1 ? "it" : "one"} to see the words it rests on.${time}`);
     return;
   }
   if (view.removed.length) {
     $("sentences").textContent = "No answer passed the check.";
-    state("The model wrote something, but its source doesn't clearly say so. Read the passage below before you rely on it.");
+    state("The model wrote something, but its quote or a number in it is not in the source. The passage is shown below.");
     showSource(view.removed[0].passage);
     return;
   }

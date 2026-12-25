@@ -1,4 +1,4 @@
-"""Write an answer from the passages found, and let only checked sentences through."""
+"""Write an answer from the passages found, and check every sentence before it is shown."""
 
 import json
 import re
@@ -60,7 +60,8 @@ class Sentence:
 
 @dataclass
 class Answer:
-    """`sentences` passed every check. `removed` did not, and is shown to the reader as such."""
+    """`sentences` make up the answer. Some may be marked as not confirmed: `check.supported` is false.
+    `removed` failed an exact test, and is shown to the reader as such."""
 
     sentences: list[Sentence] = field(default_factory=list)
     removed: list[Sentence] = field(default_factory=list)
@@ -92,7 +93,7 @@ def write(question: str, results: list[Result], llm, checker: Checker) -> Iterat
         except (TypeError, ValueError):
             cited = -1  # The quote can still show which passage was meant.
         sentence = check(question, text, str(item.get("quote", "")), cited, results, checker)
-        if sentence.check.supported:
+        if not sentence.check.removed:
             kept.append(text)
         yield sentence
 
@@ -119,7 +120,7 @@ def check(question: str, text: str, quote: str, cited: int, results: list[Result
 def answer(question: str, results: list[Result], llm, checker: Checker) -> Answer:
     out = Answer()
     for sentence in write(question, results, llm, checker):
-        (out.sentences if sentence.check.supported else out.removed).append(sentence)
+        (out.removed if sentence.check.removed else out.sentences).append(sentence)
     return out
 
 

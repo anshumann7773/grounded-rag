@@ -37,7 +37,7 @@ def main() -> None:
             print(f"{entry.get('label') or entry['question']}")
             for name, data in events:
                 if name == "sentence":
-                    print("   ", "kept:   " if data["supported"] else "removed:", data["text"])
+                    print("   ", "fine:   " if data["supported"] else f"{data['problems']}:", data["text"])
     status |= {"model": args.model, "recordedOn": date.today().isoformat()}
     index = {"status": status, "answers": answers}
     (args.out / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False))

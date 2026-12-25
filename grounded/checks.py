@@ -3,8 +3,11 @@
 Three independent tests, because a language model can fail in different ways:
 1. The quote must really be in the passage, word for word.
 2. Every number in the sentence must appear in the passage, in its heading, or in the question.
-3. A small model, separate from the one that wrote the answer, must agree that
-   the passage supports the sentence. It also marks the words it doubts.
+3. Two small models, separate from the one that wrote the answer, should agree that
+   the passage supports the sentence. One of them also marks the words it doubts.
+
+The first two are facts, so a sentence that fails them is removed. The third is an
+opinion, and wrong too often to remove a sentence. It only marks it.
 """
 
 import math
@@ -34,6 +37,10 @@ class Check:
     quote_span: tuple[int, int] | None = None
     support: float = 0.0
     doubted: list[tuple[int, int]] = field(default_factory=list)
+
+    @property
+    def removed(self) -> bool:
+        return "quote" in self.problems or "number" in self.problems
 
 
 def find_quote(quote: str, passage: str) -> tuple[int, int] | None:

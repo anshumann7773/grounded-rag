@@ -8,7 +8,7 @@
 .panel { background: var(--sheet); border-radius: 2px; padding: clamp(1rem, 2.5vw, 2rem); overflow-x: auto; }
 
 .dots { display: grid; grid-template-columns: max-content minmax(8rem, 1fr) max-content; gap: 0.9rem 1rem; align-items: center; grid-auto-flow: row dense; }
-.dots + .dots { margin-top: 1.75rem; }
+.dots + .dots, table + .dots { margin-top: 1.75rem; }
 .dots h3 { grid-column: 1 / -1; margin: 0; font-size: 1rem; font-weight: 600; }
 .scale { position: relative; height: 1.5rem; background: linear-gradient(var(--desk-deep), var(--desk-deep)) 0 50% / 100% 1px no-repeat; }
 .scale i { position: absolute; top: 50%; height: 4px; transform: translateY(-50%); border-radius: 2px; background: #9fb0bb; }
@@ -30,6 +30,9 @@
 .report table + table { margin-top: 1.75rem; }
 .report th:first-child { width: 58%; }
 .report th, .report td { padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--desk-deep); text-align: left; vertical-align: top; }
+.report .counts th:first-child { width: 40%; }
+.report .counts th { vertical-align: bottom; }
+.report .counts th.n { white-space: normal; }
 .report th { font-weight: 600; }
 .report td.n, .report th.n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: 1rem; white-space: nowrap; }
 .report ul { margin: 0; padding-left: 1.1rem; max-width: 62ch; }
@@ -41,4 +44,5 @@
   .dots .scale { grid-column: 1 / -1; margin-bottom: 0.6rem; }
   .axis { grid-column: 1 / -1; }
   .report th:first-child { width: 46%; }
+  .report .counts th:first-child { width: 31%; }
 }

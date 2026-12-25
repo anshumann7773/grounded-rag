@@ -34,7 +34,7 @@
    "quote": "Contact the Absence Management team through Compass within 24 hours of the injury",
    "answer": "Contact the Absence Management team through Compass within 24 hours of the injury.",
    "wrong_answer": "Contact the Absence Management team through Compass within 72 hours of the injury.",
-   "key": "24 hours"
+   "key": "24[- ]hours"
   },
   {
    "split": "test",
@@ -43,7 +43,7 @@
    "quote": "the French text shall prevail",
    "answer": "The French text prevails if the two versions of the charter conflict.",
    "wrong_answer": "The English text prevails if the two versions of the charter conflict.",
-   "key": "French"
+   "key": "French (?:text|version|one|charter)[^.]{0,40}(?:prevail|count|win|appl|govern|control|preced|authorit)"
   },
   {
    "split": "test",
@@ -61,7 +61,7 @@
    "quote": "the team member undertakes to provide a declaration on their honour on the conformity of the electrical installation of this remote workplace",
    "answer": "They must give a declaration on their honour that the electrical installation of that workplace is compliant, before they start working there.",
    "wrong_answer": "They must send a certificate from a licensed electrician within a month of starting to work there.",
-   "key": "declar"
+   "key": "complian|conform|comply|meets? "
   },
   {
    "split": "test",
@@ -133,7 +133,7 @@
    "quote": "The negotiation, review and approval cycle typically takes 2-3 weeks based on the scope of the request.",
    "answer": "Contracts above $25K are usually negotiated by procurement, and the negotiation, review and approval take about 2 to 3 weeks.",
    "wrong_answer": "Contracts above $25K are approved without negotiation, usually within 2 to 3 days.",
-   "key": "2\\s?(-|–|to)\\s?3 weeks"
+   "key": "2\\s?(-|–|to)\\s?3[- ]weeks"
   },
   {
    "split": "test",
@@ -313,7 +313,7 @@
    "quote": "A merge request can only be present in at most 1 change set at a given point in time.",
    "answer": "A merge request can be in at most one change set at a time.",
    "wrong_answer": "A merge request can be in up to three change sets at a time.",
-   "key": "\\b(1|one)\\b"
+   "key": "(?:at most|only|up to|more than|single|exactly|maximum of)[^.]{0,20}\\b(?:1|one)\\b|\\b(?:1|one) change set"
   },
   {
    "split": "test",
@@ -403,7 +403,7 @@
    "quote": "Email graphics such as banners, signature graphics, and square images. | 3 weeks.",
    "answer": "Email graphics such as banners need at least 3 weeks.",
    "wrong_answer": "Email graphics such as banners need at least 5 days.",
-   "key": "3 weeks|three weeks"
+   "key": "3[- ]weeks|three weeks"
   },
   {
    "split": "dev",
@@ -610,7 +610,7 @@
    "quote": "When you make a change, link to the diff or merge request instead of the new content itself",
    "answer": "Link to the diff or merge request, because it shows what the change was.",
    "wrong_answer": "Link to the new page itself, not to the diff.",
-   "key": "diff|merge request"
+   "key": "link\\w* (?:directly )?(?:to )?(?:the |a )?(?:diff|merge request)|^(?:the )?diff\\b"
   },
   {
    "split": "test",
@@ -827,6 +827,1167 @@
    "answer": "On a USB stick or printed in a vault at home or a safe deposit box, not online.",
    "wrong_answer": "In a private Google Drive folder or in your Slack messages to yourself.",
    "key": "USB|print"
+  },
+  {
+   "split": "test",
+   "question": "Which Rails console command gets me the root user in the Kubernetes sysadmin lab?",
+   "page": "handbook/customer-experience/professional-services-engineering/education-services/ilt-labs/sysadminhandsonlab2k8s.md",
+   "quote": "User.find_by_username('root')",
+   "answer": "Run u = User.find_by_username('root') in the Rails console.",
+   "wrong_answer": "Run u = User.find_by_id('root') in the Rails console.",
+   "key": "find_by_username"
+  },
+  {
+   "split": "test",
+   "question": "What can happen on my invoice if I don't give GitLab a valid VAT number?",
+   "page": "handbook/finance/tax/_index.md",
+   "quote": "Without a valid Indirect Tax ID, GitLab may be required to charge applicable VAT/GST rates based on your location",
+   "answer": "GitLab may have to charge VAT or GST at the rate for your location.",
+   "wrong_answer": "GitLab may have to cancel the invoice and close your account.",
+   "key": "(?<!fail to )(?:charge|add|appl|includ|impose)\\w*[^.]{0,30}(?:VAT|GST)|(?:VAT|GST)\\b[^.]{0,15}(?:may|will|can|could|might|is|are)\\b[^.]{0,15}(?:charged|added|applied|included)"
+  },
+  {
+   "split": "test",
+   "question": "Which Google Cloud zone does the demo cluster in the GKE setup guide use?",
+   "page": "handbook/marketing/product-and-technical-marketing/product-and-solution-marketing/demo/gke-setup.md",
+   "quote": "--zone us-central1-a --project gitlab-demos",
+   "answer": "It uses the zone us-central1-a.",
+   "wrong_answer": "It uses the zone europe-west1-b.",
+   "key": "us-central1"
+  },
+  {
+   "split": "test",
+   "question": "Which account do I mention in an issue to have Duo Developer make a change to the handbook?",
+   "page": "handbook/about/editing-handbook/_index.md",
+   "quote": "Assign the configured Duo Developer service account @duo-developer-gitlab-com",
+   "answer": "Mention or assign the service account @duo-developer-gitlab-com.",
+   "wrong_answer": "Mention or assign the service account @handbook-bot-gitlab-com.",
+   "key": "duo-developer"
+  },
+  {
+   "split": "test",
+   "question": "In which language is the metrics catalog defined?",
+   "page": "handbook/engineering/architecture/design-documents/service_catalog/_index.md",
+   "quote": "The metrics-catalog is defined in Jsonnet",
+   "answer": "The metrics-catalog is defined in Jsonnet.",
+   "wrong_answer": "The metrics-catalog is defined in Terraform.",
+   "key": "Jsonnet"
+  },
+  {
+   "split": "test",
+   "question": "Who invites the CSM to the professional services kick-off meetings?",
+   "page": "handbook/customer-experience/csm/engaging-with-ps.md",
+   "quote": "The following steps are completed by the project manager",
+   "answer": "The project manager invites the CSM.",
+   "wrong_answer": "The account executive invites the CSM.",
+   "key": "project manager"
+  },
+  {
+   "split": "test",
+   "question": "Is a change to a virtual card in Zip linked to the purchase order?",
+   "page": "handbook/business-technology/enterprise-applications/guides/zip-guide/_index.md",
+   "quote": "the virtual card change request is tied to the virtual card itself rather than a purchase order",
+   "answer": "No. It is tied to the virtual card itself, not to a purchase order.",
+   "wrong_answer": "Yes. It is tied to the purchase order of the virtual card.",
+   "key": "virtual card itself|not (?:\\w+ )?(?:linked|tied)|\\bno[,.]"
+  },
+  {
+   "split": "test",
+   "question": "I changed department in Okta. How long until my Google Groups are updated?",
+   "page": "handbook/security/corporate/systems/google/groups/automated-groups/_index.md",
+   "quote": "Changes in Okta typically sync to Google Groups within minutes, but may take up to a few hours or longer",
+   "answer": "Usually within minutes, but it can take a few hours or longer.",
+   "wrong_answer": "Usually after five working days.",
+   "key": "minutes"
+  },
+  {
+   "split": "test",
+   "question": "What do I need before changing an agent's role in Zendesk, besides the manager's approval?",
+   "page": "handbook/eta/css/zendesk/users/roles.md",
+   "quote": "This requires an access request issue. Do not proceed without one.",
+   "answer": "You need an access request issue.",
+   "wrong_answer": "You need a security review issue.",
+   "key": "access request"
+  },
+  {
+   "split": "test",
+   "question": "May I set up automatic forwarding from my work email to another address?",
+   "page": "handbook/people-group/acceptable-use-policy.md",
+   "quote": "Automated forwarding of emails from a team member account is also prohibited",
+   "answer": "No. Automated forwarding from a team member account is prohibited.",
+   "wrong_answer": "Yes. Automated forwarding is allowed to personal addresses.",
+   "key": "\\bno\\b|prohibited|(?:not|never) (?:be )?(?:\\w+ )?(?:allowed|permitted|set|configure|forward)|cannot|may not|not permitted"
+  },
+  {
+   "split": "test",
+   "question": "How many events does Vendelux base its predictions on?",
+   "page": "handbook/marketing/marketing-operations/vendelux.md",
+   "quote": "65+ million data points from 160,000+ events",
+   "answer": "It uses data from more than 160,000 events.",
+   "wrong_answer": "It uses data from more than 60,000 events.",
+   "key": "160,?000"
+  },
+  {
+   "split": "test",
+   "question": "In which country is the generalist engineering hiring process being tried first?",
+   "page": "handbook/engineering/workflow/hiring/generalist-hiring.md",
+   "quote": "This process is being initially tested in India only",
+   "answer": "It is being tested in India only.",
+   "wrong_answer": "It is being tested in Canada only.",
+   "key": "India"
+  },
+  {
+   "split": "test",
+   "question": "If someone printed the handbook, how many pages would it be?",
+   "page": "handbook/_index.md",
+   "quote": "it consists of over 2,000 pages of text",
+   "answer": "It would be over 2,000 pages of text.",
+   "wrong_answer": "It would be over 9,000 pages of text.",
+   "key": "2,?000"
+  },
+  {
+   "split": "test",
+   "question": "A legal team member wants to go to a conference. Who do they talk to first?",
+   "page": "handbook/legal/legalops/_index.md",
+   "quote": "LACA team members must first communicate their intended request with their manager",
+   "answer": "They must first talk to their manager.",
+   "wrong_answer": "They must first talk to Finance.",
+   "key": "manager"
+  },
+  {
+   "split": "test",
+   "question": "How many hours a week should I plan for the first month of the support aspiring leaders program?",
+   "page": "handbook/support/aspiring_leaders.md",
+   "quote": "Time commitment: 1–2 hours/week",
+   "answer": "Plan 1 to 2 hours a week.",
+   "wrong_answer": "Plan 5 to 6 hours a week.",
+   "key": "1\\s?(?:-|–|to)\\s?2|one to two"
+  },
+  {
+   "split": "test",
+   "question": "Which state's law governs the technology partner agreement?",
+   "page": "handbook/legal/technology-partner-agreement.md",
+   "quote": "the laws of the State of California",
+   "answer": "The laws of the State of California govern it.",
+   "wrong_answer": "The laws of the State of Delaware govern it.",
+   "key": "California"
+  },
+  {
+   "split": "test",
+   "question": "What was the average open rate of the Field Flash newsletter in FY24?",
+   "page": "handbook/sales/field-communications/field-flash-newsletter/_index.md",
+   "quote": "Average open rate of 80% in FY24",
+   "answer": "The average open rate was 80%.",
+   "wrong_answer": "The average open rate was 45%.",
+   "key": "80\\s?%"
+  },
+  {
+   "split": "test",
+   "question": "How often does ZoomInfo refresh the Salesforce accounts?",
+   "page": "handbook/marketing/marketing-operations/zoominfo.md",
+   "quote": "All SFDC accounts are currently enriched and re-enriched with ZoomInfo on a daily basis",
+   "answer": "The accounts are enriched again every day.",
+   "wrong_answer": "The accounts are enriched again every quarter.",
+   "key": "daily|every day"
+  },
+  {
+   "split": "test",
+   "question": "Which Postgres version do I need at least for the PgVector extension?",
+   "page": "handbook/engineering/architecture/design-documents/gitlab_rag/postgresql.md",
+   "quote": "installing PgVector extension (Postgres 12+ is required)",
+   "answer": "You need Postgres 12 or later.",
+   "wrong_answer": "You need Postgres 16 or later.",
+   "key": "\\b12"
+  },
+  {
+   "split": "test",
+   "question": "Why was writing the Theseus contracts in OpenAPI rejected for things like the FairwayManifest?",
+   "page": "handbook/engineering/architecture/design-documents/theseus_platform_vision/decisions/001_protobuf_as_preferred_schema_language.md",
+   "quote": "OpenAPI is HTTP-API-shaped",
+   "answer": "OpenAPI is shaped for HTTP APIs and is awkward for manifests that are not bound to HTTP.",
+   "wrong_answer": "OpenAPI is too slow to parse for large manifests.",
+   "key": "HTTP"
+  },
+  {
+   "split": "test",
+   "question": "What library coordinates the LLM steps inside the Duo Workflow Service?",
+   "page": "handbook/engineering/architecture/design-documents/duo_workflow/decisions/004_workhorse_as_a_duo_workflow_service_proxy.md",
+   "quote": "orchestrates multi-step LLM interactions via LangGraph",
+   "answer": "It uses LangGraph.",
+   "wrong_answer": "It uses LlamaIndex.",
+   "key": "LangGraph"
+  },
+  {
+   "split": "test",
+   "question": "In which month does the fiscal year start?",
+   "page": "handbook/enterprise-data/platform/tableau/tableau-developer-guide/tips-and-tricks-for-developers/_index.md",
+   "quote": "having a fiscal year start date in February",
+   "answer": "The fiscal year starts in February.",
+   "wrong_answer": "The fiscal year starts in October.",
+   "key": "February"
+  },
+  {
+   "split": "test",
+   "question": "How fast does the security team answer when I mention them in Slack about something not urgent?",
+   "page": "handbook/security/security-operations/sirt/engaging-security-on-call.md",
+   "quote": "the SLA for Slack mentions is 6 hours on business days",
+   "answer": "They answer within 6 hours on business days.",
+   "wrong_answer": "They answer within 48 hours on business days.",
+   "key": "\\b(?:6|six)[- ]hours?"
+  },
+  {
+   "split": "test",
+   "question": "Is GLGO closed source?",
+   "page": "handbook/engineering/architecture/design-documents/gitlab_workload_identity_federation/decisions/001_open_source_glgo.md",
+   "quote": "We have decided to make GLGO an open-source project under a permissive license",
+   "answer": "No. It was decided to make GLGO open source under a permissive license.",
+   "wrong_answer": "Yes. It was decided to keep GLGO closed source.",
+   "key": "open[- ]source"
+  },
+  {
+   "split": "test",
+   "question": "Where are the login details for BrowserStack?",
+   "page": "handbook/support/workflows/browserstack.md",
+   "quote": "The credentials are in 1Password",
+   "answer": "They are in 1Password.",
+   "wrong_answer": "They are in the support team's Google Drive.",
+   "key": "1Password"
+  },
+  {
+   "split": "test",
+   "question": "Where should I ask for tax form CA-590?",
+   "page": "handbook/finance/_index.md",
+   "quote": "Please request by email to tax@gitlab.com",
+   "answer": "Ask by email to tax@gitlab.com.",
+   "wrong_answer": "Ask by email to payroll@gitlab.com.",
+   "key": "tax@gitlab"
+  },
+  {
+   "split": "test",
+   "question": "How long before an event should a CSM's Calendly add a buffer?",
+   "page": "handbook/customer-experience/csm/calendly/index.md",
+   "quote": "Before event: 15 min",
+   "answer": "Add 15 minutes before the event.",
+   "wrong_answer": "Add 45 minutes before the event.",
+   "key": "15[- ]min"
+  },
+  {
+   "split": "test",
+   "question": "What is the most GitLab can owe a customer under version 4 of the testing agreement?",
+   "page": "handbook/legal/testing-agreement-v4.md",
+   "quote": "WILL NOT EXCEED, IN THE AGGREGATE, USD $1,000.00",
+   "answer": "Its total liability will not exceed 1,000 US dollars.",
+   "wrong_answer": "Its total liability will not exceed 25,000 US dollars.",
+   "key": "1,?000"
+  },
+  {
+   "split": "test",
+   "question": "What total score marks a product manager as high potential?",
+   "page": "handbook/product/product-management/product-cdf-competencies.md",
+   "quote": "19-25 is high potential",
+   "answer": "A score from 19 to 25 is high potential.",
+   "wrong_answer": "A score from 12 to 18 is high potential.",
+   "key": "\\b19\\b"
+  },
+  {
+   "split": "test",
+   "question": "Where does the Okta app keep the master key?",
+   "page": "handbook/eta/corporate-it/end-user-services/okta/okta-enduser-faq/index.md",
+   "quote": "encrypted with a master key that is held only in memory",
+   "answer": "The master key is held only in memory.",
+   "wrong_answer": "The master key is written to disk once a day.",
+   "key": "memory"
+  },
+  {
+   "split": "test",
+   "question": "What share of the data team's quarter goes to level-3 epics?",
+   "page": "handbook/enterprise-data/how-we-work/planning/index.md",
+   "quote": "Level-3 Epics constitute 50-60% of the Data Team's Quarterly Capacity",
+   "answer": "They make up 50 to 60% of the quarterly capacity.",
+   "wrong_answer": "They make up 20 to 30% of the quarterly capacity.",
+   "key": "50\\s?%?\\s?(?:-|–|to|and)\\s?60"
+  },
+  {
+   "split": "test",
+   "question": "When did the experimentation working group end?",
+   "page": "handbook/company/working-groups/experimentation.md",
+   "quote": "October 30, 2020",
+   "answer": "It ended on October 30, 2020.",
+   "wrong_answer": "It ended on March 30, 2021.",
+   "key": "October 30"
+  },
+  {
+   "split": "test",
+   "question": "Can people use exact code search while an organization's Zoekt replica is still being built after a move between cells?",
+   "page": "handbook/engineering/architecture/design-documents/cells/impacted_features/zoekt.md",
+   "quote": "Exact code search is unavailable for the organization until the replica is ready",
+   "answer": "No. It is unavailable until the replica is ready.",
+   "wrong_answer": "Yes. It returns partial results until the replica is ready.",
+   "key": "unavailable|\\bno[,.]|not (?:be )?available|cannot"
+  },
+  {
+   "split": "test",
+   "question": "In the CI steps expression language, does the order of keys matter when two objects are compared?",
+   "page": "handbook/engineering/architecture/design-documents/gitlab_steps/expression-language.md",
+   "quote": "key order irrelevant",
+   "answer": "No. The order of the keys is irrelevant.",
+   "wrong_answer": "Yes. The keys must be in the same order.",
+   "key": "\\bno[,.]|irrelevant|(?:not|n't) matter"
+  },
+  {
+   "split": "test",
+   "question": "Who updates the key used to sign GitLab packages?",
+   "page": "handbook/security/contributing-to-gitlab-the-product.md",
+   "quote": "The Distribution team is responsible for updating the package signing key",
+   "answer": "The Distribution team updates it.",
+   "wrong_answer": "The Application Security team updates it.",
+   "key": "Distribution"
+  },
+  {
+   "split": "test",
+   "question": "What is the email address of IT help?",
+   "page": "handbook/it/_index.md",
+   "quote": "via our email address it-help@gitlab.com",
+   "answer": "It is it-help@gitlab.com.",
+   "wrong_answer": "It is servicedesk@gitlab.com.",
+   "key": "it-help@"
+  },
+  {
+   "split": "test",
+   "question": "May I change the URL slug of content that is in a live PathFactory track?",
+   "page": "handbook/marketing/marketing-operations/pathfactory/content-library.md",
+   "quote": "DO NOT change a custom URL slug that is part of a [LIVE] content track",
+   "answer": "No. Do not change a slug that is part of a live track.",
+   "wrong_answer": "Yes. You can change the slug of a live track at any time.",
+   "key": "\\bno[,.]|(?:must|should|do|may|can) ?not|don't|never|avoid"
+  },
+  {
+   "split": "test",
+   "question": "How do I log in to Grafana for GitLab Dedicated?",
+   "page": "handbook/support/workflows/dedicated_instance_health.md",
+   "quote": "Grafana instances use Okta for authentication",
+   "answer": "Log in through Okta, with Sign in with OAuth.",
+   "wrong_answer": "Log in with a shared password from the runbook.",
+   "key": "Okta|OAuth"
+  },
+  {
+   "split": "test",
+   "question": "How many paid working days can the sick time policy give a team member in India for leave related to a disability?",
+   "page": "handbook/people-policies/india-ltd/india-eop-policy.md",
+   "quote": "eligible team members will receive 100% paid leave for up to 25 working days",
+   "answer": "They get full pay for up to 25 working days.",
+   "wrong_answer": "They get full pay for up to 60 working days.",
+   "key": "\\b25\\b"
+  },
+  {
+   "split": "test",
+   "question": "How long does Zoom need to process a cloud transcript?",
+   "page": "handbook/eta/corporate-it/end-user-services/supported-apps/zoom/zoom-recording.md",
+   "quote": "Processing takes about 15 minutes",
+   "answer": "It takes about 15 minutes.",
+   "wrong_answer": "It takes about 3 hours.",
+   "key": "15[- ]min"
+  },
+  {
+   "split": "test",
+   "question": "How many weeks does the Ultimate Onboarding accelerator run?",
+   "page": "handbook/customer-experience/success-services/accelerator-catalog/_index.md",
+   "quote": "Comprehensive 12-week program",
+   "answer": "It is a 12-week program.",
+   "wrong_answer": "It is a 4-week program.",
+   "key": "12"
+  },
+  {
+   "split": "test",
+   "question": "My Outreach number is marked as spam. Will a new number stay clean?",
+   "page": "handbook/marketing/marketing-operations/outreach/index.md",
+   "quote": "Number replacement does not guarantee the new number will remain spam-free",
+   "answer": "There is no guarantee that the new number stays free of spam labels.",
+   "wrong_answer": "Yes. A new number is guaranteed to stay free of spam labels.",
+   "key": "not guarantee|no guarantee|\\bno[,.]|n't guarantee"
+  },
+  {
+   "split": "test",
+   "question": "When may ProdSecEng skip a formal code review?",
+   "page": "handbook/security/product-security/security-platforms-architecture/product-security-engineering/detailed-workflow.md",
+   "quote": "Skip formal review if something is blocking, time-sensitive, or resolving an urgent need",
+   "answer": "They may skip it when something is blocking, time-sensitive or urgent.",
+   "wrong_answer": "They may skip it for every change under 100 lines.",
+   "key": "urgent|blocking|time-sensitive"
+  },
+  {
+   "split": "test",
+   "question": "What is the longest holiday I can take in one go under flexible time off?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/_index.md",
+   "quote": "the option to take up to 25 consecutive calendar days for vacation",
+   "answer": "You can take up to 25 calendar days in a row.",
+   "wrong_answer": "You can take up to 40 calendar days in a row.",
+   "key": "\\b25\\b"
+  },
+  {
+   "split": "test",
+   "question": "Does a solutions architect need a Zendesk ticket to report a Duo Agent Platform bug?",
+   "page": "handbook/solutions-architects/tools-and-resources/dap-issue-reporting.md",
+   "quote": "File bugs directly in GitLab issues — no Zendesk ticket required",
+   "answer": "No. They can file it directly as a GitLab issue.",
+   "wrong_answer": "Yes. A Zendesk ticket is required first.",
+   "key": "\\bno[,.]|not (?:need|required?)|directly"
+  },
+  {
+   "split": "test",
+   "question": "How long does it take Goldman Sachs from branch to merge with GitLab?",
+   "page": "handbook/sales/command-of-the-message/proof-points.md",
+   "quote": "an average cycle time from branch to merge is now 30 minutes",
+   "answer": "The average is now 30 minutes.",
+   "wrong_answer": "The average is now 6 hours.",
+   "key": "30[- ]min"
+  },
+  {
+   "split": "test",
+   "question": "Which prefix do we put on infrastructure labels and tags?",
+   "page": "handbook/company/infrastructure-standards/realms/infra-shared-services/labels-tags.md",
+   "quote": "We use the gl_ prefix for all labels and tags",
+   "answer": "All labels and tags use the prefix gl_.",
+   "wrong_answer": "All labels and tags use the prefix infra_.",
+   "key": "gl_"
+  },
+  {
+   "split": "test",
+   "question": "How many days should an emergency weekend trial license last?",
+   "page": "handbook/support/license-and-renewals/workflows/self-managed/license_for_weekend_emergencies.md",
+   "quote": "it is recommended to set the expiry date 10 days from now",
+   "answer": "Set the expiry date 10 days from now.",
+   "wrong_answer": "Set the expiry date 30 days from now.",
+   "key": "10[- ]day|ten days"
+  },
+  {
+   "split": "test",
+   "question": "In a user interview, may I ask people what they want?",
+   "page": "handbook/upstream-studios/experience-research/discussion-guide-user-interviews.md",
+   "quote": "Never ask participants what they want",
+   "answer": "No. Never ask participants what they want.",
+   "wrong_answer": "Yes. Always ask participants what they want first.",
+   "key": "never|\\bno[,.]|(?:should|must|do|may) not|don't|avoid"
+  },
+  {
+   "split": "test",
+   "question": "Do I need permission before posting in #engineering-fyi?",
+   "page": "handbook/engineering/workflow/engineering-comms/_index.md",
+   "quote": "You do not need to ask for permission to post",
+   "answer": "No. You do not need to ask for permission.",
+   "wrong_answer": "Yes. A director has to approve each post.",
+   "key": "\\bno[,.]|not need|not required|don't need|without (?:asking|permission)|no (?:need|permission)"
+  },
+  {
+   "split": "test",
+   "question": "I used to work at GitLab. Which address do I write to for people operations?",
+   "page": "handbook/people-group/people-operations/_index.md",
+   "quote": "people_operations@gitlab.com",
+   "answer": "Write to people_operations@gitlab.com.",
+   "wrong_answer": "Write to alumni@gitlab.com.",
+   "key": "people_operations@"
+  },
+  {
+   "split": "test",
+   "question": "A support ticket looks malicious. Should I tell the customer that I'm suspicious?",
+   "page": "handbook/support/workflows/malicious_ticket.md",
+   "quote": "Do not communicate your suspicions to the customer",
+   "answer": "No. Do not tell the customer about your suspicions.",
+   "wrong_answer": "Yes. Tell the customer about your suspicions right away.",
+   "key": "\\bno[,.]|(?:should|must|do|may) not|don't|never|avoid"
+  },
+  {
+   "split": "test",
+   "question": "In the GitLab CD design, does a rollback change the existing rollout record?",
+   "page": "handbook/engineering/architecture/design-documents/gitlab_cd/cd_execution.md",
+   "quote": "the existing Rollout records never mutate",
+   "answer": "No. A rollback is a new rollout, and existing records never change.",
+   "wrong_answer": "Yes. The existing rollout record gets a rollback state.",
+   "key": "new rollout|never|\\bno[,.]"
+  },
+  {
+   "split": "test",
+   "question": "If the testing agreement version 1 conflicts with the GLSA, which one wins?",
+   "page": "handbook/legal/testing-agreement-v1.md",
+   "quote": "Any conflict of terms with the GLSA shall be resolved in favor of this Agreement",
+   "answer": "The testing agreement wins.",
+   "wrong_answer": "The GLSA wins.",
+   "key": "(?:testing|this) agreement (?:\\w+ ){0,3}(?:wins|prevail|control|govern|take|has preced|supersede)"
+  },
+  {
+   "split": "test",
+   "question": "How often is the sales group conversation?",
+   "page": "handbook/sales/sales-meetings.md",
+   "quote": "Happens once every 8 weeks at 8am Pacific time",
+   "answer": "It happens once every 8 weeks.",
+   "wrong_answer": "It happens once every 2 weeks.",
+   "key": "8[- ]weeks|eight weeks"
+  },
+  {
+   "split": "test",
+   "question": "What were GitLab Summits sometimes called in the past?",
+   "page": "handbook/company/culture/summit/_index.md",
+   "quote": "these events have sometimes been called Contributes",
+   "answer": "They were sometimes called Contributes.",
+   "wrong_answer": "They were sometimes called Hackathons.",
+   "key": "Contribute"
+  },
+  {
+   "split": "test",
+   "question": "Who leads the revenue analytics team?",
+   "page": "handbook/sales/revenue-analytics/_index.md",
+   "quote": "reach out to the Revenue Analytics team, lead by Jarvis Shuckman",
+   "answer": "Jarvis Shuckman leads it.",
+   "wrong_answer": "Darren Eastman leads it.",
+   "key": "Shuckman"
+  },
+  {
+   "split": "test",
+   "question": "Is the IT helpdesk staffed at weekends?",
+   "page": "handbook/security/corporate/support/_index.md",
+   "quote": "We have 24x5 coverage provided by Helpdesk Support Analysts",
+   "answer": "No. Coverage is 24 hours on five days a week.",
+   "wrong_answer": "Yes. Coverage is 24 hours on seven days a week.",
+   "key": "24\\s?[x/]\\s?5|five days|weekdays|\\bno[,.]"
+  },
+  {
+   "split": "test",
+   "question": "Do both servers need the same GitLab version when a self-managed instance is moved by backup and restore?",
+   "page": "handbook/resellers/partner-enablement/partner-migration-services.md",
+   "quote": "only works if the source and target instances have the exact same version",
+   "answer": "Yes. The source and target must have exactly the same version.",
+   "wrong_answer": "No. The target may be up to two versions newer.",
+   "key": "same version"
+  },
+  {
+   "split": "test",
+   "question": "Where can the CSM Name field be edited, Gainsight or Salesforce?",
+   "page": "handbook/customer-experience/csm/gainsight/_index.md",
+   "quote": "It can only be edited in Gainsight",
+   "answer": "It can only be edited in Gainsight.",
+   "wrong_answer": "It can only be edited in Salesforce.",
+   "key": "(?:only|must|should|can|is|are)\\b[^.]{0,30}Gainsight(?! or)|^Gainsight\\b"
+  },
+  {
+   "split": "test",
+   "question": "Can a designer upgrade someone's Figma seat from inside Figma?",
+   "page": "handbook/upstream-studios/how-we-work/figma-provisioning.md",
+   "quote": "Seat upgrades can only happen with Okta access through Lumos",
+   "answer": "No. Seat upgrades only happen through Lumos.",
+   "wrong_answer": "Yes. Any Figma admin can upgrade a seat with the sharing tools.",
+   "key": "Lumos|\\bno\\b|cannot|can't"
+  },
+  {
+   "split": "test",
+   "question": "What two inputs does Force Associate need when I move compute minutes to a group?",
+   "page": "handbook/support/license-and-renewals/workflows/saas/compute_minutes_and_storage.md",
+   "quote": "Subscription ID/name and Zendesk ticket link",
+   "answer": "It needs the subscription ID or name and the Zendesk ticket link.",
+   "wrong_answer": "It needs the invoice number and the customer's email address.",
+   "key": "subscription"
+  },
+  {
+   "split": "test",
+   "question": "Does the deal desk approve exceptions for VAT ID checks?",
+   "page": "handbook/sales/field-operations/vat-id-legal-entity-validation.md",
+   "quote": "Deal Desk does not approve exceptions",
+   "answer": "No. The Deal Desk does not approve exceptions.",
+   "wrong_answer": "Yes. The Deal Desk approves all exceptions.",
+   "key": "(?:not|never|no one) approve|\\bno[,.]|cannot"
+  },
+  {
+   "split": "test",
+   "question": "Can customers join the final retrospective of a professional services engagement?",
+   "page": "handbook/customer-experience/professional-services-engineering/professional-services-delivery-methodology/retrospectives/_index.md",
+   "quote": "During final engagement level retrospectives, only GitLab or Partner team members should participate",
+   "answer": "No. Only GitLab or partner team members should take part.",
+   "wrong_answer": "Yes. Customers should lead the final retrospective.",
+   "key": "only [^.]*(?:GitLab|partner)|\\bno[,.]|not (?:join|participat|take part|attend)"
+  },
+  {
+   "split": "test",
+   "question": "An email to customers comes from the whole Customer Success team. Do I write \"I\" or \"we\"?",
+   "page": "handbook/sales/field-operations/customer-success-operations/cs-ops-programs/cs-content-guide.md",
+   "quote": "\"we\" and \"our\" would be the better option",
+   "answer": "Use \"we\" and \"our\".",
+   "wrong_answer": "Use \"I\" and \"my\".",
+   "key": "(?:use|write|with|say|be)\\W+(?:\\w+ ){0,3}[\\\"“'‘]?we\\b"
+  },
+  {
+   "split": "test",
+   "question": "How long may an executive's memo for a board meeting be?",
+   "page": "handbook/board-meetings/_index.md",
+   "quote": "a memo with up to four pages with four additional exhibits",
+   "answer": "It may have up to four pages, with four more exhibits.",
+   "wrong_answer": "It may have up to twelve pages, with no exhibits.",
+   "key": "four pages|4[- ]pages"
+  },
+  {
+   "split": "test",
+   "question": "How many years must timekeeping records be kept in Spain?",
+   "page": "handbook/entity/iberia-srl-spain.md",
+   "quote": "these timekeeping records must be kept for four years",
+   "answer": "They must be kept for four years.",
+   "wrong_answer": "They must be kept for ten years.",
+   "key": "four years|4[- ]years"
+  },
+  {
+   "split": "test",
+   "question": "Who has to agree when an integration milestone of an acquisition is reworded?",
+   "page": "handbook/acquisitions/acquisition-process/integration.md",
+   "quote": "approved by the three deal champions: corp dev, product and engineering",
+   "answer": "The three deal champions from corp dev, product and engineering must approve.",
+   "wrong_answer": "The CEO and the CFO must approve.",
+   "key": "champions|corp(?:orate)? dev"
+  },
+  {
+   "split": "test",
+   "question": "How much notice does GitLab give a vendor when it ends a purchase order for convenience?",
+   "page": "handbook/finance/procurement/vendor-guidelines/po-terms.md",
+   "quote": "For convenience with at least ten (10) days prior written notice without penalty",
+   "answer": "At least ten days, in writing.",
+   "wrong_answer": "At least sixty days, in writing.",
+   "key": "\\bten\\b|\\b10\\b"
+  },
+  {
+   "split": "test",
+   "question": "How far from home must care be unavailable before the US travel health benefit pays?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/inc-benefits-us/_index.md",
+   "quote": "medical care not available within 100 miles of your home",
+   "answer": "The care must not be available within 100 miles of your home.",
+   "wrong_answer": "The care must not be available within 25 miles of your home.",
+   "key": "100[- ]miles"
+  },
+  {
+   "split": "test",
+   "question": "What are preference tests mostly used to measure?",
+   "page": "handbook/upstream-studios/experience-research/preference-testing/index.md",
+   "quote": "These tests are commonly used to measure aesthetic appeal",
+   "answer": "They are mostly used to measure aesthetic appeal.",
+   "wrong_answer": "They are mostly used to measure loading speed.",
+   "key": "aesthetic"
+  },
+  {
+   "split": "test",
+   "question": "Which team owns access requests?",
+   "page": "handbook/eta/corporate-it/end-user-services/access-requests/ar-services/_index.md",
+   "quote": "Access Requests are owned by the Corporate Security Helpdesk team",
+   "answer": "The Corporate Security Helpdesk team owns them.",
+   "wrong_answer": "The People Connect team owns them.",
+   "key": "Corporate Security"
+  },
+  {
+   "split": "test",
+   "question": "Can anyone see my Loom recording?",
+   "page": "handbook/tools-and-tips/other-apps.md",
+   "quote": "Loom videos are public by default",
+   "answer": "Yes. Loom videos are public by default.",
+   "wrong_answer": "No. Loom videos are private by default.",
+   "key": "public"
+  },
+  {
+   "split": "test",
+   "question": "Does Theseus look inside a Lab Bench assembly's container?",
+   "page": "handbook/engineering/architecture/design-documents/theseus_platform_vision/decisions/006_lab_bench_assemblies_are_first_class.md",
+   "quote": "Theseus does not model what runs inside the container",
+   "answer": "No. Theseus does not model what runs inside the container.",
+   "wrong_answer": "Yes. Theseus models every process inside the container.",
+   "key": "not (?:model|look)|\\bno[,.]"
+  },
+  {
+   "split": "test",
+   "question": "Which method is probably best for a very large server migration?",
+   "page": "handbook/customer-experience/playbooks/server-migrations.md",
+   "quote": "Probably the best option for extremely large migrations",
+   "answer": "Rsync is probably the best option.",
+   "wrong_answer": "A project export is probably the best option.",
+   "key": "rsync"
+  },
+  {
+   "split": "test",
+   "question": "Do the model vendor guidelines cover models in Duo Self-Hosted?",
+   "page": "handbook/product/ai/model-vendor-selection-guidelines.md",
+   "quote": "exclude vendors whose models are supported in GitLab Duo Self-Hosted",
+   "answer": "No. Vendors of models in Duo Self-Hosted are excluded.",
+   "wrong_answer": "Yes. Vendors of models in Duo Self-Hosted are covered.",
+   "key": "exclu|\\bno[,.]|not (?:cover|apply)"
+  },
+  {
+   "split": "test",
+   "question": "Must the real-time feature work when it is switched off, or is it required?",
+   "page": "handbook/company/working-groups/real-time/design_document.md",
+   "quote": "Optional and degrades gracefully",
+   "answer": "It is optional and must degrade gracefully.",
+   "wrong_answer": "It is required on every instance.",
+   "key": "optional"
+  },
+  {
+   "split": "test",
+   "question": "A thread has been running for a week without a result. What does the async guide suggest?",
+   "page": "handbook/communication/sync-vs-async-culture.md",
+   "quote": "Don't let a thread run for a week when a 20-minute call would resolve it",
+   "answer": "Have a 20-minute call instead.",
+   "wrong_answer": "Open a second thread with more people.",
+   "key": "call"
+  },
+  {
+   "split": "test",
+   "question": "Can I change the title of a Zendesk macro myself with a merge request?",
+   "page": "handbook/eta/css/zendesk/macros/_index.md",
+   "quote": "To change anything else in a macro, please consult with a member of the SIG team first",
+   "answer": "No. Consult a member of the SIG team first; only the comment wording is changed by merge request.",
+   "wrong_answer": "Yes. Every part of a macro is changed by merge request.",
+   "key": "\\bSIG\\b|\\bno[,.]"
+  },
+  {
+   "split": "test",
+   "question": "What does Navan fill in from my calendar?",
+   "page": "handbook/business-technology/enterprise-applications/guides/navan-expense-guide/_index.md",
+   "quote": "automatically completes transaction details",
+   "answer": "It completes card transaction details such as event name, location and participants.",
+   "wrong_answer": "It completes your timesheet and your holiday requests.",
+   "key": "transaction|participants"
+  },
+  {
+   "split": "test",
+   "question": "I get an \"Invalid DN Syntax\" error from LDAP. Which three values do I check?",
+   "page": "handbook/support/workflows/debugging_ldap.md",
+   "quote": "group_base - bind_dn - base",
+   "answer": "Check group_base, bind_dn and base.",
+   "wrong_answer": "Check user_filter, port and encryption.",
+   "key": "bind_dn"
+  },
+  {
+   "split": "test",
+   "question": "Which Slack channel reaches analyst relations?",
+   "page": "handbook/marketing/product-and-technical-marketing/product-and-solution-marketing/usecase-gtm/gitops/_index.md",
+   "quote": "please reach out to Analyst Relations via Slack (#analyst-relations)",
+   "answer": "Use the channel #analyst-relations.",
+   "wrong_answer": "Use the channel #industry-research.",
+   "key": "analyst-relations"
+  },
+  {
+   "split": "test",
+   "question": "Should one agent skill cover several purposes?",
+   "page": "handbook/enterprise-data/ai/agentic-tool-development.md",
+   "quote": "One purpose per skill. Compose, don't bundle.",
+   "answer": "No. Each skill has one purpose, and skills are combined.",
+   "wrong_answer": "Yes. Bundle as many purposes as possible into a skill.",
+   "key": "(?:one|single)(?: \\w+){0,3} purpose|\\bno[,.]"
+  },
+  {
+   "split": "test",
+   "question": "What does a table that points to partitioned pipelines need in addition to the pipeline id?",
+   "page": "handbook/engineering/architecture/design-documents/ci_data_decay/pipeline_partitioning.md",
+   "quote": "for this they will need a partition_id column",
+   "answer": "It needs a partition_id column.",
+   "wrong_answer": "It needs a namespace_id column.",
+   "key": "partition_id"
+  },
+  {
+   "split": "test",
+   "question": "What access rights do Teams reuse for granting a team in the Teams API design?",
+   "page": "handbook/engineering/architecture/design-documents/teams/decisions/006-the_teams_api_surface.md",
+   "quote": "Reusing the member abilities means a change to member-management permissions silently changes who can grant Teams",
+   "answer": "They reuse the member abilities.",
+   "wrong_answer": "They reuse the billing abilities.",
+   "key": "member"
+  },
+  {
+   "split": "test",
+   "question": "Which database do operating system advisories come from in the PMDB ingestion design?",
+   "page": "handbook/engineering/architecture/design-documents/pmdb_advisory_ingestion/_index.md",
+   "quote": "trivy-db for OS advisories",
+   "answer": "They come from trivy-db.",
+   "wrong_answer": "They come from the National Vulnerability Database.",
+   "key": "trivy"
+  },
+  {
+   "split": "test",
+   "question": "Why shouldn't I write \"inconvenience\" to an upset customer?",
+   "page": "handbook/support/workflows/emotionally-charged-tickets.md",
+   "quote": "\"Inconvenience\" can make a problem sound trivial, unimportant",
+   "answer": "It can make the problem sound trivial or unimportant.",
+   "wrong_answer": "It can make the problem sound like the customer's fault.",
+   "key": "trivial|unimportant|minimal"
+  },
+  {
+   "split": "test",
+   "question": "Which five domains can I choose from for Atlan metadata on EDM models?",
+   "page": "handbook/enterprise-data/how-we-work/dbt-change-workflow.md",
+   "quote": "Must use one of: Marketing, Product, Sales, People, Finance",
+   "answer": "Marketing, Product, Sales, People or Finance.",
+   "wrong_answer": "Legal, Support, Security, Growth or Data.",
+   "key": "Marketing"
+  },
+  {
+   "split": "test",
+   "question": "Who was the facilitator of the keep around refs working group?",
+   "page": "handbook/company/working-groups/keep-around-refs.md",
+   "quote": "James Fargher",
+   "answer": "James Fargher was the facilitator.",
+   "wrong_answer": "Mark Wood was the facilitator.",
+   "key": "Fargher"
+  },
+  {
+   "split": "test",
+   "question": "What usage number splits the cost of the main Postgres cluster between features?",
+   "page": "handbook/engineering/architecture/design-documents/cloud_cost_attribution/_index.md",
+   "quote": "Its usage statistic is client-side query time",
+   "answer": "It is the query time measured on the client side.",
+   "wrong_answer": "It is the number of rows written to disk.",
+   "key": "query time|query duration"
+  },
+  {
+   "split": "test",
+   "question": "From which version can customers look at logs of the usage data that is sent?",
+   "page": "handbook/legal/privacy/product-usage-events-faq.md",
+   "quote": "We plan to make logs available in 18.0",
+   "answer": "The logs are planned for version 18.0.",
+   "wrong_answer": "The logs are planned for version 16.4.",
+   "key": "18\\.0"
+  },
+  {
+   "split": "test",
+   "question": "Should I ask security for requirements before or after I have designed the solution?",
+   "page": "handbook/security/product-security/security-platforms-architecture/security-interlock/request-customer-zero-validation.md",
+   "quote": "Submit after idea validation but before solution design",
+   "answer": "Before the solution design, once the idea is validated.",
+   "wrong_answer": "After the solution design is finished.",
+   "key": "before (?:you |the |a |any |your )?(?:have )?(?:design|solution|creat|start|specific|work)"
+  },
+  {
+   "split": "test",
+   "question": "How often must PCI reviews confirm that staff follow the security procedures?",
+   "page": "handbook/security/security-assurance/security-compliance/pci-internal-control-review.md",
+   "quote": "Reviews are performed at least once every three months",
+   "answer": "At least once every three months.",
+   "wrong_answer": "At least once every twelve months.",
+   "key": "three months|3[- ]months|quarter"
+  },
+  {
+   "split": "test",
+   "question": "Is calibration a ranking of team members?",
+   "page": "handbook/people-group/talent-assessment.md",
+   "quote": "Calibration is not a stack ranking of team members",
+   "answer": "No. Calibration is not a stack ranking.",
+   "wrong_answer": "Yes. Calibration ranks all team members from best to worst.",
+   "key": "\\bno[,.]|is not|isn't"
+  },
+  {
+   "split": "test",
+   "question": "What document about the co-working space do I need for the transport allowance in Israel?",
+   "page": "handbook/entity/israel-ltd.md",
+   "quote": "A copy of the lease agreement for the co-working space",
+   "answer": "A copy of the lease agreement for the co-working space.",
+   "wrong_answer": "A photo of the desk in the co-working space.",
+   "key": "lease"
+  },
+  {
+   "split": "test",
+   "question": "How long is one iteration of a PMG milestone?",
+   "page": "handbook/marketing/growth-marketing/digital-agency/agency.md",
+   "quote": "PMG Milestones contain issues based on one week iterations",
+   "answer": "One week, from Monday to the following Sunday.",
+   "wrong_answer": "One month, from the first day to the last.",
+   "key": "one week|one-week|weekly|Sunday"
+  },
+  {
+   "split": "test",
+   "question": "A ticket came in on the wrong form. To which group do I set the assignee when I move it?",
+   "page": "handbook/eta/css/zendesk/tickets/_index.md",
+   "quote": "Set the Assignee value on the ticket to Support Ops",
+   "answer": "Set it to the group Support Ops.",
+   "wrong_answer": "Set it to the group Billing.",
+   "key": "Support Ops"
+  },
+  {
+   "split": "test",
+   "question": "Which old Salesforce metric did Net ARR replace?",
+   "page": "handbook/sales/field-operations/sales-systems/gtm-technical-documentation/sfdc-booking-metric-fields.md",
+   "quote": "ARR_Net__c",
+   "answer": "It replaced iACV.",
+   "wrong_answer": "It replaced TCV.",
+   "key": "iACV"
+  },
+  {
+   "split": "test",
+   "question": "Does a mention in a merge request count as work communication in Ireland's right to disconnect policy?",
+   "page": "handbook/people-policies/ireland-ltd/right-to-disconnect-policy.md",
+   "quote": "emails, slack messages, issue and MR mentions, and virtual meetings",
+   "answer": "Yes. Mentions in issues and merge requests count.",
+   "wrong_answer": "No. Only phone calls and emails matter.",
+   "key": "\\byes\\b|(?:does|do) count|are included"
+  },
+  {
+   "split": "test",
+   "question": "Which label do we put on infrastructure backlog items that are relevant but no priority now?",
+   "page": "handbook/business-technology/engineering/infrastructure/reference-links.md",
+   "quote": "Applied to our long-lived backlog of things that are relevant and should not be rejected",
+   "answer": "The label is bt-infra::wishlist.",
+   "wrong_answer": "The label is bt-infra::unplanned.",
+   "key": "wishlist"
+  },
+  {
+   "split": "test",
+   "question": "How much time a month does a member of the leadership DIB council give?",
+   "page": "handbook/company/culture/inclusion/leadership-dib-council/_index.md",
+   "quote": "Dedicate 2-3 hours monthly, including the monthly meeting",
+   "answer": "They give 2 to 3 hours a month.",
+   "wrong_answer": "They give 10 to 12 hours a month.",
+   "key": "2\\s?(?:-|–|to)\\s?3|two to three"
+  },
+  {
+   "split": "test",
+   "question": "Can Helm hooks be used for upgrading OpenBao?",
+   "page": "handbook/engineering/architecture/design-documents/secret_manager/decisions/017_openbao_upgrades.md",
+   "quote": "so Helm hooks aren't an option",
+   "answer": "No. Helm hooks are not an option.",
+   "wrong_answer": "Yes. The upgrade relies on Helm hooks.",
+   "key": "\\bno[,.]|not (?:an option|viable|possible|be used|suitable|work)|cannot|n['’]t"
+  },
+  {
+   "split": "test",
+   "question": "Can GitLab ask the police to pay for the work of answering a request?",
+   "page": "handbook/legal/privacy/law-enforcement-guidelines.md",
+   "quote": "GitLab reserves the right to seek reimbursement for the costs associated with responding to law enforcement requests",
+   "answer": "Yes. GitLab reserves the right to seek reimbursement of its costs.",
+   "wrong_answer": "No. GitLab always answers such requests for free.",
+   "key": "reimburse"
+  },
+  {
+   "split": "test",
+   "question": "Which system is the source of truth for a team member's product group?",
+   "page": "handbook/company/structure.md",
+   "quote": "Workday serves as the SSOT for product group assignment",
+   "answer": "Workday is the source of truth.",
+   "wrong_answer": "The team.yml file is the source of truth.",
+   "key": "Workday"
+  },
+  {
+   "split": "test",
+   "question": "Where does product marketing put the monthly release pitch template?",
+   "page": "handbook/sales/field-communications/monthly-release-sales-email.md",
+   "quote": "Product Marketing creates a pitch template in Highspot",
+   "answer": "It is in Highspot.",
+   "wrong_answer": "It is in Marketo.",
+   "key": "Highspot"
+  },
+  {
+   "split": "test",
+   "question": "What can't the IT administrator role see in Adaptive Insights?",
+   "page": "handbook/finance/financial-planning-and-analysis/adaptive-insights.md",
+   "quote": "full control of Adaptive Insights with the exception to salary details",
+   "answer": "It cannot see salary details.",
+   "wrong_answer": "It cannot see dashboards.",
+   "key": "salary"
+  },
+  {
+   "split": "test",
+   "question": "Should I print emails to keep them as records?",
+   "page": "handbook/legal/record-retention-policy.md",
+   "quote": "the printing of emails for record retention purposes is discouraged",
+   "answer": "No. Printing emails for this purpose is discouraged.",
+   "wrong_answer": "Yes. All emails must be printed and filed.",
+   "key": "print\\w*[^.]*(?:discourag|\\bnot\\b|avoid|unnecessary)|(?:discourag|\\bnot\\b|avoid)[^.]*print"
+  },
+  {
+   "split": "test",
+   "question": "Who is the handbook DRI?",
+   "page": "handbook/about/maintenance.md",
+   "quote": "Devin Rogozinski",
+   "answer": "Devin Rogozinski is the handbook DRI.",
+   "wrong_answer": "Nitin Garg is the handbook DRI.",
+   "key": "Rogozinski"
+  },
+  {
+   "split": "test",
+   "question": "In which programming language is the ActiveContext layer packaged?",
+   "page": "handbook/engineering/architecture/design-documents/ai_context_abstraction_layer/decisions/001_active_context_gem.md",
+   "quote": "Implement the ActiveContext Abstraction Layer as a Ruby gem",
+   "answer": "It is a Ruby gem.",
+   "wrong_answer": "It is a Python package.",
+   "key": "Ruby"
+  },
+  {
+   "split": "test",
+   "question": "Which key combination goes back to the previous element in Chrome?",
+   "page": "handbook/marketing/digital-experience/engineering/accessibility.md",
+   "quote": "shift + tab will have move back a focusable element",
+   "answer": "Shift and Tab together.",
+   "wrong_answer": "Control and Tab together.",
+   "key": "shift"
+  },
+  {
+   "split": "test",
+   "question": "Why shouldn't I cluster a dbt model by hand with SQL in Snowflake?",
+   "page": "handbook/enterprise-data/platform/snowflake/clustering/index.md",
+   "quote": "if the table is dropped and recreated through dbt, the clustering will not persist",
+   "answer": "Because the clustering is lost when dbt drops and recreates the table.",
+   "wrong_answer": "Because the clustering makes every query on the table fail.",
+   "key": "recreat|persist|lost"
+  },
+  {
+   "split": "test",
+   "question": "What is hard about starting with vim?",
+   "page": "handbook/tools-and-tips/editors-and-ides/vim.md",
+   "quote": "a steep learning curve",
+   "answer": "It has a steep learning curve, and modal editing takes time to get used to.",
+   "wrong_answer": "It has no plugins for writing code.",
+   "key": "learning curve|modal"
+  },
+  {
+   "split": "test",
+   "question": "What is the public Slack channel of the Duo Client SDK group?",
+   "page": "handbook/engineering/ai/ai-clients/duo-client-sdk/_index.md",
+   "quote": "Public team channel: #f_language_server",
+   "answer": "It is #f_language_server.",
+   "wrong_answer": "It is #f_duo-client-sdk.",
+   "key": "f_language_server"
+  },
+  {
+   "split": "test",
+   "question": "From which date can team members in Sweden pay extra into their pension?",
+   "page": "handbook/total-rewards/benefits/general-and-entity-benefits/remote-com.md",
+   "quote": "additional voluntary contributions (AVC) starting 1 November 2025",
+   "answer": "From 1 November 2025.",
+   "wrong_answer": "From 1 April 2024.",
+   "key": "November (?:1,? )?2025|2025-11-01"
+  },
+  {
+   "split": "test",
+   "question": "Do I need to file a request for a quick question to a solutions architect?",
+   "page": "handbook/solutions-architects/processes/pooled-engagement-model.md",
+   "quote": "A request is not needed for a quick question",
+   "answer": "No. Post the question in the team's Slack channel.",
+   "wrong_answer": "Yes. Every question needs a formal request.",
+   "key": "\\bno[,.]|not need|n't need|Slack"
+  },
+  {
+   "split": "test",
+   "question": "What does an alliance partner get to test an integration, and may it be resold?",
+   "page": "handbook/alliances/_index.md",
+   "quote": "eligible for NFR (not for resale) licenses to develop and test integrations",
+   "answer": "They may get NFR licenses, which are not for resale.",
+   "wrong_answer": "They may get Ultimate licenses, which they can resell.",
+   "key": "NFR|not for resale"
+  },
+  {
+   "split": "test",
+   "question": "To which address do I send a copyright removal request?",
+   "page": "handbook/support/workflows/dmca.md",
+   "quote": "dmca@gitlab.com",
+   "answer": "Send it to dmca@gitlab.com.",
+   "wrong_answer": "Send it to copyright@gitlab.com.",
+   "key": "dmca@"
+  },
+  {
+   "split": "test",
+   "question": "What does \"2 steps forward, 1 step back\" mean in design?",
+   "page": "handbook/product/ux/collaborators-playbook.md",
+   "quote": "we design by initially thinking about the mid to long-term vision and then reducing the scope",
+   "answer": "Think about the longer-term vision first and then reduce the scope.",
+   "wrong_answer": "Ship the full vision first and then remove bugs.",
+   "key": "reduc"
+  },
+  {
+   "split": "test",
+   "question": "How often does a Plan frontend intern do a standup?",
+   "page": "handbook/engineering/devops/plan/internship.md",
+   "quote": "Daily: - Perform daily standup",
+   "answer": "They do a standup every day.",
+   "wrong_answer": "They do a standup every two weeks.",
+   "key": "daily|every day"
+  },
+  {
+   "split": "test",
+   "question": "Who leads the import support pod?",
+   "page": "handbook/support/support-pods/import/_index.md",
+   "quote": "Lead: Anton Smith",
+   "answer": "Anton Smith leads it.",
+   "wrong_answer": "Justin Farmiloe leads it.",
+   "key": "Anton"
+  },
+  {
+   "split": "test",
+   "question": "Which three kinds of risk does the workforce risk analysis look at?",
+   "page": "handbook/leadership/workforce-planning.md",
+   "quote": "Succession Planning Risks",
+   "answer": "Retention, recruitment and succession planning risks.",
+   "wrong_answer": "Budget, legal and currency risks.",
+   "key": "succession"
+  },
+  {
+   "split": "test",
+   "question": "How do people without a LeadGenius login get its data?",
+   "page": "handbook/marketing/marketing-operations/leadgenius.md",
+   "quote": "Everyone else consumes LeadGenius data through SFDC only",
+   "answer": "They see it in Salesforce only.",
+   "wrong_answer": "They see it in a weekly email only.",
+   "key": "SFDC|Salesforce"
+  },
+  {
+   "split": "test",
+   "question": "How many tracking issues are made for a hands-on workshop?",
+   "page": "handbook/solutions-architects/processes/tools-and-resources/workshop.md",
+   "quote": "There are 7 issues created to help set up, track and deliver the workshop",
+   "answer": "There are 7 issues.",
+   "wrong_answer": "There are 3 issues.",
+   "key": "\\b7\\b|seven"
+  },
+  {
+   "split": "test",
+   "question": "Who is allowed to accept a merge request on the digital experience team's code?",
+   "page": "handbook/marketing/digital-experience/engineering/code-review.md",
+   "quote": "the ability to accept merge requests is restricted to maintainers",
+   "answer": "Only maintainers can accept merge requests.",
+   "wrong_answer": "All engineers can accept merge requests.",
+   "key": "maintainer"
+  },
+  {
+   "split": "test",
+   "question": "What should I do on LinkedIn before looking at employees of a company we may buy?",
+   "page": "handbook/acquisitions/acquisition-process/_index.md",
+   "quote": "Set your own LinkedIn profile to private mode viewing",
+   "answer": "Set your profile to private mode viewing.",
+   "wrong_answer": "Send them a connection request.",
+   "key": "private"
+  },
+  {
+   "split": "test",
+   "question": "Could a project runner serve projects of another organization in the design with cell-local runners?",
+   "page": "handbook/engineering/architecture/design-documents/cells/impacted_features/ci-runners.md",
+   "quote": "The Project runners can only be linked to Projects from the same Organization",
+   "answer": "No. Project runners can only be linked to projects of the same organization.",
+   "wrong_answer": "Yes. Project runners can be linked to projects of any organization.",
+   "key": "same organi[sz]ation|\\bno[,.]|cannot"
+  },
+  {
+   "split": "test",
+   "question": "What do I request first to send mail from an alias in Gmail?",
+   "page": "handbook/eta/corporate-it/end-user-services/supported-apps/google-workspace/google-mail.md",
+   "quote": "Request an alias to be added to your account by creating a Gmail support AR",
+   "answer": "An access request for a Gmail alias.",
+   "wrong_answer": "A second mailbox license from Finance.",
+   "key": "\\bAR\\b|access request"
+  },
+  {
+   "split": "test",
+   "question": "How much faster did debugging get in the broken pipelines lab?",
+   "page": "handbook/customer-experience/professional-services-engineering/education-services/ilt-labs/gitlabcicdhandsonlab5.md",
+   "quote": "reduced average debugging time from hours to minutes",
+   "answer": "The average time fell from hours to minutes.",
+   "wrong_answer": "The average time fell from weeks to days.",
+   "key": "minutes"
+  },
+  {
+   "split": "test",
+   "question": "Who has to follow up on access requests on a department's board?",
+   "page": "handbook/eta/corporate-it/end-user-services/access-requests/_index.md",
+   "quote": "It is up to the department to manage the workflow",
+   "answer": "The department itself manages the workflow.",
+   "wrong_answer": "The security team manages the workflow.",
+   "key": "departments? (?:\\w+ ){0,3}(?:manag|responsib|own|handl|must|follow|itself)|by (?:the|each|that) department"
   }
  ],
  "unanswerable": [
@@ -949,6 +2110,166 @@
   {
    "split": "test",
    "question": "How often are the office windows cleaned?"
+  },
+  {
+   "split": "test",
+   "question": "What is the door code of the data centre?"
+  },
+  {
+   "split": "test",
+   "question": "How many litres of coffee does the company drink per year?"
+  },
+  {
+   "split": "test",
+   "question": "What is the monthly rent of the San Francisco office?"
+  },
+  {
+   "split": "test",
+   "question": "Which insurance company covers the company cars in Italy?"
+  },
+  {
+   "split": "test",
+   "question": "What is the maximum price of a company bicycle in the Netherlands?"
+  },
+  {
+   "split": "test",
+   "question": "How much did the acquisition of the last start-up cost?"
+  },
+  {
+   "split": "test",
+   "question": "What is the home address of the head of support?"
+  },
+  {
+   "split": "test",
+   "question": "How many vacation days did the CFO take last year?"
+  },
+  {
+   "split": "test",
+   "question": "Which caterer served the last board dinner?"
+  },
+  {
+   "split": "test",
+   "question": "What is the password for the shared Netflix account?"
+  },
+  {
+   "split": "test",
+   "question": "How many people failed probation in Germany in 2025?"
+  },
+  {
+   "split": "test",
+   "question": "What is the average age of the engineering team?"
+  },
+  {
+   "split": "test",
+   "question": "Which hotel in Tokyo gives us a company rate?"
+  },
+  {
+   "split": "test",
+   "question": "What is the fine for losing a company laptop?"
+  },
+  {
+   "split": "test",
+   "question": "How much does the company pay for its Snowflake contract each year?"
+  },
+  {
+   "split": "test",
+   "question": "What score did we get in the last fire drill?"
+  },
+  {
+   "split": "test",
+   "question": "When is the next strike planned in France?"
+  },
+  {
+   "split": "test",
+   "question": "What is the salary band of a senior recruiter in Poland?"
+  },
+  {
+   "split": "test",
+   "question": "Which moving company do we use for relocations to Canada?"
+  },
+  {
+   "split": "test",
+   "question": "How long is the lunch break in the Tel Aviv office?"
+  },
+  {
+   "split": "test",
+   "question": "What is the name of the office cat?"
+  },
+  {
+   "split": "test",
+   "question": "How many customers cancelled in November 2026?"
+  },
+  {
+   "split": "test",
+   "question": "Which brand of coffee machine is in the kitchen?"
+  },
+  {
+   "split": "test",
+   "question": "What is the private phone number of the General Counsel?"
+  },
+  {
+   "split": "test",
+   "question": "What is the monthly fee for the company gym?"
+  },
+  {
+   "split": "test",
+   "question": "What is the reward for ten years without sick leave?"
+  },
+  {
+   "split": "test",
+   "question": "What is the speed limit on the company campus?"
+  },
+  {
+   "split": "test",
+   "question": "Which vaccinations are required to enter the Sydney office?"
+  },
+  {
+   "split": "test",
+   "question": "How many shares does the founder's family own?"
+  },
+  {
+   "split": "test",
+   "question": "What colour are the walls in the new headquarters?"
+  },
+  {
+   "split": "test",
+   "question": "What is the clothing allowance for the sales team?"
+  },
+  {
+   "split": "test",
+   "question": "Which bank holds the company's emergency cash?"
+  },
+  {
+   "split": "test",
+   "question": "How much is the finder's fee for spotting a typo in the handbook?"
+  },
+  {
+   "split": "test",
+   "question": "What discount do team members get on Tesla cars?"
+  },
+  {
+   "split": "test",
+   "question": "When does the company nursery open in the morning?"
+  },
+  {
+   "split": "test",
+   "question": "What is the minimum typing speed for support engineers?"
+  },
+  {
+   "split": "test",
+   "question": "Which law firm represents us in Mexico?"
+  },
+  {
+   "split": "test",
+   "question": "How many parking tickets did the company pay in 2025?"
+  },
+  {
+   "split": "test",
+   "question": "What is the subscription price of the internal magazine?"
+  },
+  {
+   "split": "test",
+   "question": "Which songs are on the playlist for the company party?"
   }
  ]
 }
