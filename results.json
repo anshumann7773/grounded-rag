@@ -4,179 +4,405 @@
   "steps": {
    "meaning": {
     "top1": {
-     "value": 0.4833,
-     "low": 0.35,
-     "high": 0.6167,
-     "n": 60
+     "value": 0.4656,
+     "low": 0.3968,
+     "high": 0.5344,
+     "n": 189
     },
     "top3": {
-     "value": 0.7,
-     "low": 0.5833,
-     "high": 0.8167,
-     "n": 60
+     "value": 0.6772,
+     "low": 0.6085,
+     "high": 0.746,
+     "n": 189
     },
     "top6": {
-     "value": 0.7833,
-     "low": 0.6833,
-     "high": 0.8833,
-     "n": 60
+     "value": 0.7831,
+     "low": 0.7196,
+     "high": 0.8413,
+     "n": 189
     },
     "mrr": {
-     "value": 0.5974,
-     "low": 0.4914,
-     "high": 0.7033,
-     "n": 60
+     "value": 0.5867,
+     "low": 0.5268,
+     "high": 0.6451,
+     "n": 189
     }
    },
    "keywords": {
     "top1": {
-     "value": 0.5,
-     "low": 0.3833,
-     "high": 0.6333,
-     "n": 60
+     "value": 0.5608,
+     "low": 0.4921,
+     "high": 0.6296,
+     "n": 189
     },
     "top3": {
-     "value": 0.6667,
-     "low": 0.55,
-     "high": 0.7833,
-     "n": 60
+     "value": 0.7619,
+     "low": 0.7037,
+     "high": 0.8201,
+     "n": 189
     },
     "top6": {
-     "value": 0.7833,
-     "low": 0.6667,
-     "high": 0.8833,
-     "n": 60
+     "value": 0.836,
+     "low": 0.7778,
+     "high": 0.8889,
+     "n": 189
     },
     "mrr": {
-     "value": 0.6022,
-     "low": 0.4968,
-     "high": 0.7063,
-     "n": 60
+     "value": 0.6718,
+     "low": 0.6157,
+     "high": 0.7278,
+     "n": 189
     }
    },
    "merged": {
     "top1": {
-     "value": 0.5167,
-     "low": 0.3833,
-     "high": 0.65,
-     "n": 60
+     "value": 0.545,
+     "low": 0.4709,
+     "high": 0.6138,
+     "n": 189
     },
     "top3": {
-     "value": 0.75,
-     "low": 0.6333,
-     "high": 0.85,
-     "n": 60
+     "value": 0.8042,
+     "low": 0.746,
+     "high": 0.8571,
+     "n": 189
     },
     "top6": {
-     "value": 0.8333,
-     "low": 0.7333,
-     "high": 0.9167,
-     "n": 60
+     "value": 0.8783,
+     "low": 0.8307,
+     "high": 0.9206,
+     "n": 189
     },
     "mrr": {
-     "value": 0.6467,
-     "low": 0.5479,
-     "high": 0.7432,
-     "n": 60
+     "value": 0.6819,
+     "low": 0.6288,
+     "high": 0.7333,
+     "n": 189
     }
    },
    "reranked": {
     "top1": {
-     "value": 0.7667,
-     "low": 0.65,
-     "high": 0.8667,
-     "n": 60
+     "value": 0.746,
+     "low": 0.6825,
+     "high": 0.8042,
+     "n": 189
     },
     "top3": {
-     "value": 0.8667,
-     "low": 0.7667,
-     "high": 0.95,
-     "n": 60
+     "value": 0.8889,
+     "low": 0.8413,
+     "high": 0.9312,
+     "n": 189
     },
     "top6": {
-     "value": 0.9,
-     "low": 0.8167,
-     "high": 0.9667,
-     "n": 60
+     "value": 0.9312,
+     "low": 0.8889,
+     "high": 0.963,
+     "n": 189
     },
     "mrr": {
-     "value": 0.8125,
-     "low": 0.7194,
-     "high": 0.8972,
-     "n": 60
+     "value": 0.8194,
+     "low": 0.7725,
+     "high": 0.8634,
+     "n": 189
     }
    }
   }
  },
  "checks": {
   "kept": {
-   "value": 0.9457,
-   "low": 0.8913,
-   "high": 0.9891,
-   "n": 92
+   "value": 0.9412,
+   "low": 0.9095,
+   "high": 0.9683,
+   "n": 221
   },
   "caught": {
-   "value": 0.9239,
-   "low": 0.8696,
-   "high": 0.9783,
-   "n": 92
+   "value": 0.9321,
+   "low": 0.8959,
+   "high": 0.9638,
+   "n": 221
   },
   "caughtBy": {
    "quote": 0,
-   "number": 25,
-   "support": 85
+   "number": 47,
+   "support": 206
   }
  },
- "answers": {
-  "model": "Qwen3.5 4B",
-  "right": {
-   "value": 0.7,
-   "low": 0.5833,
-   "high": 0.8167,
-   "n": 60
+ "answers": [
+  {
+   "model": "Qwen3.5 4B",
+   "right": {
+    "value": 0.8836,
+    "low": 0.836,
+    "high": 0.9259,
+    "n": 189
+   },
+   "wrong": {
+    "value": 0.0635,
+    "low": 0.0317,
+    "high": 0.1005,
+    "n": 189
+   },
+   "silent": {
+    "value": 0.0529,
+    "low": 0.0265,
+    "high": 0.0847,
+    "n": 189
+   },
+   "refused": {
+    "value": 0.9667,
+    "low": 0.9167,
+    "high": 1.0,
+    "n": 60
+   },
+   "unchecked": {
+    "right": {
+     "value": 0.8942,
+     "low": 0.8519,
+     "high": 0.9365,
+     "n": 189
+    },
+    "wrong": {
+     "value": 0.0635,
+     "low": 0.0317,
+     "high": 0.1005,
+     "n": 189
+    },
+    "silent": {
+     "value": 0.0423,
+     "low": 0.0159,
+     "high": 0.0741,
+     "n": 189
+    },
+    "refused": {
+     "value": 0.9667,
+     "low": 0.9167,
+     "high": 1.0,
+     "n": 60
+    }
+   },
+   "strict": {
+    "right": {
+     "value": 0.8042,
+     "low": 0.746,
+     "high": 0.8571,
+     "n": 189
+    },
+    "wrong": {
+     "value": 0.0635,
+     "low": 0.0317,
+     "high": 0.1005,
+     "n": 189
+    },
+    "silent": {
+     "value": 0.1323,
+     "low": 0.0847,
+     "high": 0.1852,
+     "n": 189
+    },
+    "refused": {
+     "value": 0.9667,
+     "low": 0.9167,
+     "high": 1.0,
+     "n": 60
+    }
+   },
+   "rightWhenConfirmed": {
+    "value": 0.953,
+    "low": 0.9128,
+    "high": 0.9866,
+    "n": 149
+   },
+   "rightWhenMarked": {
+    "value": 0.8333,
+    "low": 0.7,
+    "high": 0.9667,
+    "n": 30
+   },
+   "seconds": 3.8
   },
-  "rightUnchecked": {
-   "value": 0.8333,
-   "low": 0.7333,
-   "high": 0.9167,
-   "n": 60
+  {
+   "model": "Qwen3.5 9B",
+   "right": {
+    "value": 0.8307,
+    "low": 0.7778,
+    "high": 0.8836,
+    "n": 189
+   },
+   "wrong": {
+    "value": 0.0212,
+    "low": 0.0053,
+    "high": 0.0423,
+    "n": 189
+   },
+   "silent": {
+    "value": 0.1481,
+    "low": 0.1005,
+    "high": 0.2011,
+    "n": 189
+   },
+   "refused": {
+    "value": 0.9833,
+    "low": 0.95,
+    "high": 1.0,
+    "n": 60
+   },
+   "unchecked": {
+    "right": {
+     "value": 0.8571,
+     "low": 0.8042,
+     "high": 0.9048,
+     "n": 189
+    },
+    "wrong": {
+     "value": 0.0159,
+     "low": 0.0,
+     "high": 0.037,
+     "n": 189
+    },
+    "silent": {
+     "value": 0.127,
+     "low": 0.0794,
+     "high": 0.1746,
+     "n": 189
+    },
+    "refused": {
+     "value": 0.9833,
+     "low": 0.95,
+     "high": 1.0,
+     "n": 60
+    }
+   },
+   "strict": {
+    "right": {
+     "value": 0.7407,
+     "low": 0.6772,
+     "high": 0.8042,
+     "n": 189
+    },
+    "wrong": {
+     "value": 0.037,
+     "low": 0.0106,
+     "high": 0.0688,
+     "n": 189
+    },
+    "silent": {
+     "value": 0.2222,
+     "low": 0.164,
+     "high": 0.2804,
+     "n": 189
+    },
+    "refused": {
+     "value": 0.9833,
+     "low": 0.95,
+     "high": 1.0,
+     "n": 60
+    }
+   },
+   "rightWhenConfirmed": {
+    "value": 0.9847,
+    "low": 0.9618,
+    "high": 1.0,
+    "n": 131
+   },
+   "rightWhenMarked": {
+    "value": 0.9333,
+    "low": 0.8333,
+    "high": 1.0,
+    "n": 30
+   },
+   "seconds": 5.7
   },
-  "wrong": {
-   "value": 0.05,
-   "low": 0.0,
-   "high": 0.1167,
-   "n": 60
-  },
-  "wrongUnchecked": {
-   "value": 0.0833,
-   "low": 0.0167,
-   "high": 0.15,
-   "n": 60
-  },
-  "silent": {
-   "value": 0.25,
-   "low": 0.15,
-   "high": 0.3667,
-   "n": 60
-  },
-  "silentUnchecked": {
-   "value": 0.0833,
-   "low": 0.0167,
-   "high": 0.1667,
-   "n": 60
-  },
-  "refused": {
-   "value": 0.95,
-   "low": 0.85,
-   "high": 1.0,
-   "n": 20
-  },
-  "refusedUnchecked": {
-   "value": 0.95,
-   "low": 0.85,
-   "high": 1.0,
-   "n": 20
-  },
-  "seconds": 38.1
- }
+  {
+   "model": "Qwen3.6 35B",
+   "right": {
+    "value": 0.8201,
+    "low": 0.7619,
+    "high": 0.873,
+    "n": 189
+   },
+   "wrong": {
+    "value": 0.0106,
+    "low": 0.0,
+    "high": 0.0265,
+    "n": 189
+   },
+   "silent": {
+    "value": 0.1693,
+    "low": 0.1164,
+    "high": 0.2222,
+    "n": 189
+   },
+   "refused": {
+    "value": 0.9833,
+    "low": 0.95,
+    "high": 1.0,
+    "n": 60
+   },
+   "unchecked": {
+    "right": {
+     "value": 0.8201,
+     "low": 0.7619,
+     "high": 0.873,
+     "n": 189
+    },
+    "wrong": {
+     "value": 0.0106,
+     "low": 0.0,
+     "high": 0.0265,
+     "n": 189
+    },
+    "silent": {
+     "value": 0.1693,
+     "low": 0.1164,
+     "high": 0.2222,
+     "n": 189
+    },
+    "refused": {
+     "value": 0.9833,
+     "low": 0.95,
+     "high": 1.0,
+     "n": 60
+    }
+   },
+   "strict": {
+    "right": {
+     "value": 0.7143,
+     "low": 0.6455,
+     "high": 0.7778,
+     "n": 189
+    },
+    "wrong": {
+     "value": 0.0106,
+     "low": 0.0,
+     "high": 0.0265,
+     "n": 189
+    },
+    "silent": {
+     "value": 0.2751,
+     "low": 0.2116,
+     "high": 0.3386,
+     "n": 189
+    },
+    "refused": {
+     "value": 0.9833,
+     "low": 0.95,
+     "high": 1.0,
+     "n": 60
+    }
+   },
+   "rightWhenConfirmed": {
+    "value": 0.9854,
+    "low": 0.9635,
+    "high": 1.0,
+    "n": 137
+   },
+   "rightWhenMarked": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 20
+   },
+   "seconds": 8.4
+  }
+ ]
 }

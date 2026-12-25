@@ -13,7 +13,7 @@
    "Team member",
    "Contractor"
   ],
-  "recordedOn": "2026-12-24"
+  "recordedOn": "2026-12-25"
  },
  "answers": [
   {
@@ -52,11 +52,18 @@
    "file": "5.json"
   },
   {
+   "question": "Does GitLab use third-party software for product telemetry?",
+   "reader": "Team member",
+   "on": null,
+   "label": "A wrong answer that the check marked",
+   "file": "6.json"
+  },
+  {
    "question": "What is the wifi password in the San Francisco office?",
    "reader": "Team member",
    "on": null,
    "label": null,
-   "file": "6.json"
+   "file": "7.json"
   }
  ]
 }
