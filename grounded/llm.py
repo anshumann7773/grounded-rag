@@ -91,7 +91,7 @@ def from_environment():
     if kind == "claude":
         return Claude(model or "claude-sonnet-5-6")
     if kind == "openai":
-        return OpenAICompatible("https://api.openai.com/v1", model or "gpt-4o", os.environ.get("OPENAI_API_KEY", ""))
+        return OpenAICompatible("https://api.openai.com/v1", model or "gpt-6-luna", os.environ.get("OPENAI_API_KEY", ""))
     if kind == "local":
         url = os.environ.get("GROUNDED_LLM_URL", "http://localhost:11434/v1")
         options = {"temperature": 0, "reasoning_effort": "none", "max_tokens": 1500}
